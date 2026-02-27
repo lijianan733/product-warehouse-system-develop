@@ -1,0 +1,73 @@
+<!--create by nan -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>VerifyProductAttributeFormConfig</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+</head>
+<script>
+    Ext.onReady(function () {
+        var productId = JSGetQueryString('productId');
+        var access_token = JSGetQueryString('access_token');
+        access_token = Ext.isEmpty(access_token) ? Ext.util.Cookies.get('token') : access_token;
+        var page = Ext.create('Ext.container.Viewport', {
+            itemId: 'cgpAttrsFrameComp',
+            layout: 'fit'
+        });
+        var attrVersion = JSGetQueryString('attrVersion');
+        const appConfig = {
+            token: access_token,
+            tokenType: "Bearer",
+            //可配置产品id
+            cfgId: productId,
+            propertyVersion: attrVersion,
+            // propertyPath:"/proper-form/"
+        }
+        if(Ext.isEmpty(attrVersion)){
+            delete appConfig.propertyVersion;
+        }
+        var src = path + 'node_modules/cgp-attribute-validation-form/index.html';
+        var panel = Ext.create('Ext.panel.Panel', {
+            itemId: 'cgpAttrsFramePanel',
+            title: i18n.getKey('可配置产品(' + productId + ')'),
+            html: '<iframe id="cgpAttrsFrame" src="' + src + '" frameborder="0" width="100%" height="800px"></iframe>'
+        })
+        page.add(panel);
+// iframe id
+        const cgpIframe = "cgpAttrsFrame";
+
+// 监听事件:
+        window.addEventListener("message", (e) => {
+            const eventName = e.data.event;
+            const eventData = e.data.args;
+            switch (eventName) {
+                case "onloaded":
+                    goBootstrap();
+                    break;
+                default:
+                    break;
+            }
+        })
+
+        function goBootstrap() {
+            let authIframe = document.getElementById(cgpIframe)
+
+            authIframe.contentWindow.postMessage({
+                event: "bootstrap",
+                args: appConfig
+            }, '*');
+        }
+
+    })
+
+</script>
+<body>
+
+</body>
+</html>

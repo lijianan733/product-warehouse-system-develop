@@ -1,0 +1,66 @@
+<!--
+    @author nan
+    @date 2025/6/11
+    @description TODO
+ -->
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <script type="text/javascript" charset="utf-8" src="ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ueditor.all.js"></script>
+    <script type="text/javascript" charset="utf-8" src="lang/zh-cn/zh-cn.js"></script>
+</head>
+<body style="margin: auto;">
+<div>
+    <div id="editor" type="text/plain" style="height: 100%">
+    </div>
+    <script type="text/javascript">
+        var UrlObj = new URL(location.href);
+        var obj = {};
+        UrlObj.searchParams.forEach(function name(key, value) {
+            obj[value] = key;
+        });
+        console.log(obj)
+        var ue = UE.getEditor('editor', {
+            fullscreen: true,//默认全屏
+            toolbarShows: {
+                ai: false,
+                insertcode: false,
+                diy_full_screen: obj['diy_full_screen'] == 'true',
+            }
+        });
+        ue.on('contentchange', function () {
+            console.log('contentchange', ue.getContent());
+        });
+
+        function isFocus(e) {
+            alert(UE.getEditor('editor').isFocus());
+            UE.dom.domUtils.preventDefault(e)
+        }
+
+        function setBlur(e) {
+            UE.getEditor('editor').blur();
+            UE.dom.domUtils.preventDefault(e)
+        }
+
+        function getSelectText() {
+            var range = UE.getEditor('editor').selection.getRange();
+            range.select();
+            var txt = UE.getEditor('editor').selection.getText();
+            alert(txt)
+        }
+
+        window.uEditor = ue;
+        //发消息
+        window.parent.postMessage({
+            sourceIframeId: window.iframeId,
+            data: {
+                message: 'editor_ready'
+            }
+        }, '*');
+    </script>
+</div>
+</body>
+</html>

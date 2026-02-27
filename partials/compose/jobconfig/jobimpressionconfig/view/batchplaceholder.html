@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>batchPlaceHolder</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript">
+        var uploadChange=function () {
+            var resultFile = Ext.select('#fileDemoExt').elements[0].files[0];
+            if (resultFile) {
+                var reader = new FileReader(), fileText = '';
+                reader.readAsText(resultFile, 'UTF-8');
+                reader.onload = function (e) {
+                    fileText += this.result;
+                    document.getElementById("result").innerHTML=fileText;
+                };
+            }
+        };
+        function showDataByText() {
+            var resultFile = document.getElementById("fileDemo").files[0];
+            if (resultFile) {
+                var reader = new FileReader();
+                reader.readAsText(resultFile,'UTF-8');
+                reader.onload = function (e) {
+                    var urlData = this.result;
+                    document.getElementById("result").innerHTML += urlData;
+                };
+            }
+        }
+        Ext.onReady(function () {
+
+            Ext.create('Ext.form.Panel', {
+                title: 'Upload a Photo',
+                width: 400,
+                bodyPadding: 10,
+                frame: false,
+                renderTo: Ext.getBody(),
+                items: [
+                    {
+                        id: 'template-upload',
+                        xtype: 'filefield',
+                        name: 'photo',
+                        fieldLabel: 'Photo',
+                        labelWidth: 50,
+                        msgTarget: 'side',
+                        allowBlank: false,
+                        anchor: '100%',
+                        buttonText: 'Select Photo...',
+                        listeners: {
+                            change: function (comp) {
+                                var resultFile = Ext.select('#template-upload').elements[0].files;
+                                if (resultFile) {
+                                    var reader = new FileReader(), fileText = '';
+                                    reader.readAsText(resultFile, 'UTF-8');
+                                    reader.onload = function (e) {
+                                        var urlData = this.result;
+
+                                    };
+                                    console.log(fileText);
+                                }
+                            }
+                        }
+                    },
+                    {
+                        html: '<input type="file" name="fileDemo" id="fileDemoExt" onchange="uploadChange()"/>',
+                        listeners: {
+                            click:function (comp){
+                                var value=comp.getValue();
+                            },
+                            change: function (comp) {
+                                var resultFile = Ext.select('#fileDemo').elements[0].files;
+                                if (resultFile) {
+                                    var reader = new FileReader(), fileText = '';
+                                    reader.readAsText(resultFile, 'UTF-8');
+                                    reader.onload = function (e) {
+                                        var urlData = this.result;
+
+                                    };
+                                    console.log(fileText);
+                                }
+                            }
+                        }
+                    }
+
+                ],
+
+                buttons: [{
+                    text: 'Upload',
+                    handler: function () {
+                        var form = this.up('form').getForm();
+                        if (form.isValid()) {
+                            form.submit({
+                                url: 'photo-upload.php',
+                                waitMsg: 'Uploading your photo...',
+                                success: function (fp, o) {
+                                    Ext.Msg.alert('Success', 'Your photo "' + o.result.file + '" has been uploaded.');
+                                }
+                            });
+                        }
+                    }
+                }]
+            });
+        })
+    </script>
+</head>
+<body>
+<input type="file" name="fileDemo" id="fileDemo" />
+<input type="button" value="readAsText"  id="readAsText" onclick="showDataByText();"/>
+<div id="result">
+
+</div>
+</body>
+</html>

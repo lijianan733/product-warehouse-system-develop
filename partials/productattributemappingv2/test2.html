@@ -1,0 +1,284 @@
+<!-- Created by nan on 2024/11/1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="stepv2.css">
+    <script src="stepv2.js"></script>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript"
+            src="../../js/productattributemappingv2/view/condition/ConditionFieldSet.js"></script>
+    <script type="text/javascript" src="../../js/productattributemappingv2/config/Config.js"></script>
+
+    <title>Title</title>
+</head>
+<script>
+    Ext.Loader.syncRequire([
+        'CGP.productattributemappingv2.controller.Controller',
+        'CGP.productattributemappingv2.view.GroupAttributeSelectTreeCombo'
+    ])
+    Ext.onReady(function () {
+        var groupData = CGP.productattributemappingv2.config.Config.context;
+        var controller = Ext.create('CGP.productattributemappingv2.controller.Controller');
+        var groupTreeStore = controller.buildGroupSelectTreeComboStore(Ext.clone(groupData));
+        var allAttributeTree = controller.buildAllAttributeTreeStore(Ext.clone(groupData));
+        var groupAttributeTreeStore = controller.buildGroupAttributeTreeStore(Ext.clone(groupData));
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'errorstrickform',
+                    itemId: 'form',
+                    name: 'form',
+                    tbar: [
+                        {
+                            xtype: 'button',
+                            text: 'get',
+                            menu: [
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditionFieldSet = form.getComponent('conditionFieldSet');
+                                        if (conditionFieldSet.isValid()) {
+                                            var data = conditionFieldSet.getValue();
+                                            console.log(data);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'group_attribute_select_tree_combo',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var group_attribute_select_tree_combo = form.getComponent('group_attribute_select_tree_combo');
+                                        if (group_attribute_select_tree_combo.isValid()) {
+                                            var data = group_attribute_select_tree_combo.getValue();
+                                            console.log(data);
+                                        }
+                                    }
+                                },
+
+                                {
+                                    text: 'baseConfigOfAttributeMappingFieldSet',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var group_attribute_select_tree_combo = form.getComponent('baseConfigOfAttributeMappingFieldSet');
+                                        if (group_attribute_select_tree_combo.isValid()) {
+                                            var data = group_attribute_select_tree_combo.getValue();
+                                            console.log(data);
+                                        }
+                                    }
+                                },
+
+                            ]
+                        },
+                        {
+                            xtype: 'button',
+                            text: 'set',
+                            menu: [
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditionFieldSet = form.getComponent('conditionFieldSet');
+                                        var data = {
+                                            "clazz": "com.qpp.cgp.domain.executecondition.ExecuteCondition",
+                                            "executeAttributeInput": {
+                                                "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                "conditionType": "normal",
+                                                "operation": {
+                                                    "clazz": "com.qpp.cgp.domain.executecondition.operation.LogicalOperation",
+                                                    "operations": [
+                                                        {
+                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.CompareOperation",
+                                                            "operations": [
+                                                                {
+                                                                    "attribute": {
+                                                                        "clazz": "com.qpp.cgp.domain.attributecalculateV2.attribute.CustomGroupAttribute",
+                                                                        "valueType": "String",
+                                                                        "selectType": "SINGLE",
+                                                                        "attrOptions": [
+                                                                            {
+                                                                                "id": 50494897,
+                                                                                "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                                                                                "name": "both sides",
+                                                                                "value": "both sides",
+                                                                                "displayValue": "both sides"
+                                                                            }
+                                                                        ],
+                                                                        "displayName": "Stars Card Print Sides(Sku属性code:Stars_Card_Print_Sides1)",
+                                                                        "code": "123143123",
+                                                                        "name": "Stars Card Print Sides",
+                                                                        "id": 50494896,
+                                                                        "definitions": [
+                                                                            {
+                                                                                "code4": "thick",
+                                                                                "valueType": "Number"
+                                                                            },
+                                                                            {
+                                                                                "code4": "size",
+                                                                                "valueType": "CustomType",
+                                                                                "RtTypeMap": {
+                                                                                    "L5": "Number",
+                                                                                    "H5": "Number",
+                                                                                    "W5": "Number"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "groupCodePath": "groupB",
+                                                                    "propertyName": "Value",
+                                                                    "attributeClazz": "com.qpp.cgp.domain.attributecalculateV2.attribute.CustomGroupAttribute",
+                                                                    "definitionCode": "undefined+H5"
+                                                                },
+                                                                {
+                                                                    "clazz": "com.qpp.cgp.domain.executecondition.operation.value.FixValue",
+                                                                    "value": "123213"
+                                                                }
+                                                            ],
+                                                            "operator": "==",
+                                                            "operationType": "simple"
+                                                        }
+                                                    ],
+                                                    "operator": "AND"
+                                                }
+                                            }
+                                        };
+                                        conditionFieldSet.diySetValue ? conditionFieldSet.diySetValue(data) : conditionFieldSet.setValue(data);
+                                        console.log(data);
+                                    }
+                                },
+                                {
+                                    text: 'group_attribute_select_tree_combo',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditionFieldSet = form.getComponent('group_attribute_select_tree_combo');
+                                        var data = '12314123~size2+L3,12314123~size2+H3,12314123~size2+W3';
+                                        conditionFieldSet.diySetValue ? conditionFieldSet.diySetValue(data) : conditionFieldSet.setValue(data);
+                                        console.log(data);
+                                    }
+                                },
+                                {}
+                            ]
+                        }
+                    ],
+                    items: [
+                        {
+                            xtype: 'conditionfieldset',
+                            title: i18n.getKey('映射运行条件'),
+                            width: 900,
+                            groupTreeStore: groupTreeStore,
+                            allAttributeTreeStore: allAttributeTree,
+                            itemId: 'conditionFieldSet',
+                            margin: '20 50 20 50',
+                            tipText: '提示信息',
+                        },
+                        {
+                            xtype: 'group_attribute_select_tree_combo',
+                            name: 'group_attribute_select_tree_combo',
+                            itemId: 'group_attribute_select_tree_combo',
+                            fieldLabel: 'group_attribute_select_tree_combo',
+                            store: groupAttributeTreeStore,
+                        },
+                        Ext.create('CGP.productattributemappingv2.view.singlewayattributepropertyrelevanceconfigversion2.view.BaseConfigOfAttributeMappingFieldSet', {
+                            title: i18n.getKey('映射基本配置'),
+                            groupTreeStore: groupTreeStore,
+                            allAttributeTreeStore: allAttributeTree,
+                            groupAttributeTreeStore: groupAttributeTreeStore,
+                            width: 900,
+                            margin: '20 0 25 50',
+                            record: null,
+                            productId: '33248940',
+                            itemId: 'baseConfigOfAttributeMappingFieldSet',
+                            mode: 'skuAttribute',//skuAttribute group 被影响数据是属性还是分组
+                            /*       showModifyTag: function (data) {
+                                       var modifyInfo = {
+                                           outSkuAttributeIds: data.outSkuAttributeIds,
+                                           attributePropertyPath: data.attributePropertyPath
+                                       };
+                                       var tipInfoArr = JSBuildModifyTipInfo(modifyInfo);
+                                       JSFieldSetAddModifyInfo.apply(me, [modifyInfo, tipInfoArr]);
+                                   },
+                                   listeners: {
+                                       afterrender: function () {
+                                           var me = this;
+                                           var mappingRuleGridFieldSet = me.ownerCt.getComponent('mappingRuleGridFieldSet');
+                                           if (me.mode == 'skuAttribute') {
+                                               var outSkuAttributes = me.getComponent('outSkuAttributeIds');
+                                               outSkuAttributes.on('change', function (field, newValue, oldValue) {
+                                                   if (!Ext.Object.isEmpty(newValue)) {
+                                                       mappingRuleGridFieldSet.show();
+                                                       mappingRuleGridFieldSet.setDisabled(false);
+                                                   }
+                                               });
+                                           } else if (me.mode == 'group') {
+                                               var outGroups = me.getComponent('outGroups');
+                                               outGroups.on('change', function (field, newValue, oldValue) {
+                                                   if (!Ext.Object.isEmpty(newValue)) {
+                                                       mappingRuleGridFieldSet.show();
+                                                       mappingRuleGridFieldSet.setDisabled(false);
+                                                   }
+                                               });
+                                           }
+                                       }
+                                   }*/
+                        }),
+
+                        Ext.create('CGP.productattributemappingv2.view.singlewayattributepropertyrelevanceconfigversion2.view.MappingRuleGridFieldSet', {
+                            title: i18n.getKey('规则列表'),
+                            width: 900,
+                            margin: '0 50 25 50',
+                            itemId: 'mappingRuleGridFieldSet',
+                            groupTreeStore: groupTreeStore,
+                            allAttributeTreeStore: allAttributeTree,
+                            groupAttributeTreeStore: groupAttributeTreeStore,
+                            productId: '33248940',
+                            tipText: '现在开放了对规则列表的限制，当前逻辑为：被影响属性，被影响分组,可以添加新的选中项，但是需要自行清空列表重新配置；' +
+                                '</n>如果是删除被影响属性和被影响分组的选中项，可以自行修改规则列表中每条记录，删除对应的配置',
+                            mode: 'skuAttribute',//skuAttribute group 被影响数据是属性还是分组
+                            showModifyTag: function (data) {
+                                var me = this;
+                                var tipInfoArr = ['属性修改影响了该配置'];
+                                JSFieldSetAddModifyInfo.apply(me, [data?.mappingRules, tipInfoArr]);
+                            },
+                            /*
+                                                        listeners: {
+                                                            afterrender: function () {
+                                                                var me = this;
+                                                                var mappingRuleGrid = me.items.items[0];
+                                                                var mappingRuleGridStore = me.items.items[0].store;
+                                                                mappingRuleGridStore.on('datachanged', function (field) {
+                                                                    if (mappingRuleGridStore.getCount() > 0) {
+                                                                        mappingRuleGrid.elseConditionRuleRecord = null;
+                                                                        for (var i = 0; i < mappingRuleGridStore.getCount(); i++) {
+                                                                            var record = mappingRuleGridStore.getAt(i);
+                                                                            if (record.raw.input && record.raw.input.conditionType == 'else') {
+                                                                                mappingRuleGrid.elseConditionRuleRecord = record;
+                                                                                break;
+                                                                            }
+                                                                        }
+                                                                    } else {
+                                                                        mappingRuleGrid.elseConditionRuleRecord = null;
+                                                                    }
+                                                                })
+                                                            }
+                                                        }
+                            */
+                        })
+
+
+                    ]
+                }
+            ]
+        })
+    })
+</script>
+<body>
+
+</body>
+</html>

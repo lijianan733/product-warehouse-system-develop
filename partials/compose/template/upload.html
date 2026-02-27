@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>jobbatch</title>
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <style>
+        .modifyPasswordBtn{
+            color:blue;
+            cursor:pointer;
+            text-decoration:underline;
+        }
+    </style>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js" ></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../js/compose/template/view/Upload.js"></script>
+    <script type="text/javascript">
+
+        Ext.onReady(function () {
+            var page = Ext.create('Ext.container.Viewport',{
+                layout: 'border',
+                items: [Ext.create('CGP.compose.template.view.Upload')]
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>

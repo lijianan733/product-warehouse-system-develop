@@ -1,0 +1,292 @@
+<!--create by nan -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>operationLogEdit</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+</head>
+<script>
+    Ext.onReady(function () {
+        var store = Ext.create('Ext.data.Store', {
+            fields: ['name', 'md5', 'url'],
+            autoLoad: true,
+            proxy: {
+                type: 'uxrest',
+                extraParams: {
+                    dirName: 'model-preview/data/image'
+                },
+                url: imageServer + 'static/list',
+                reader: {
+                    type: 'json',
+                    root: 'data.content'
+                }
+            },
+        })
+        var page = Ext.create('Ext.ux.ui.GridPage', {
+            i18nblock: i18n.getKey('font') + i18n.getKey('manage'),
+            block: 'font',
+            editPage: 'edit.html',
+            tbarCfg: {
+                btnCreate: {
+                    disabled: true,
+                },
+                btnDelete: {
+                    disabled: true,
+
+                },
+                btnExport: {
+                    disabled: false,
+                    handler: function (btn) {
+                        var grid = btn.ownerCt.ownerCt;
+                        var selection = grid.getSelectionModel().getSelection();
+                        if (selection.length > 0) {
+                            var fileUrl = selection[0].get('url');
+                            var name = selection[0].get('name');
+                            JSDownload(fileUrl, name);
+
+                        }
+                    }
+                }
+            },
+            gridCfg: {
+                //store.js
+                store: store,
+                frame: false,
+                selType: 'simple',
+                deleteAction: false,
+                editAction: false,
+                columns: [
+                    {
+                        dataIndex: 'name',
+                        width: 350,
+                        text: i18n.getKey('name')
+                    }, {
+                        dataIndex: 'md5',
+                        width: 350,
+                        text: i18n.getKey('md5')
+                    }, {
+                        xtype: 'atagcolumn',
+                        dataIndex: 'url',
+                        width: 450,
+                        text: i18n.getKey('url'),
+                        getDisplayName: function (value, metaData, record) {
+                            if (value.indexOf('.pdf') != -1) {
+                                metaData.tdAttr = 'data-qtip="查看PDF"';
+                                return JSAutoWordWrapStr('<a href="#" title="查看PDF">' + value + '</a>');
+                            } else {
+                                return JSAutoWordWrapStr(value);
+                            }
+                        },
+                        clickHandler: function (value, metaData, record) {
+                            var url = path + 'js/common/pdfpreview/web/viewer.html?file=' + encodeURIComponent(value);
+                            JSOpenWin({
+                                title: i18n.getKey('addressLabel'),
+                                url: url,
+                                height: 350,
+                                width: 700,
+                                modal: true
+                            });
+                        }
+                    }, {
+                        xtype: 'imagecolumn',
+                        dataIndex: 'url',
+                        flex: 1,
+                        minWidth: 250,
+                        text: i18n.getKey('图片'),
+                        //订单的缩略图特殊位置
+                        buildUrl: function (value, metadata, record) {
+                            var imageUrl = value;
+                            if (imageUrl.indexOf('.pdf') != -1) {
+                                imageUrl += '?format=jpg';
+                            }
+                            return imageUrl;
+                        },
+                        //订单的缩略图特殊位置
+                        buildPreUrl: function (value, metadata, record) {
+                            var imageUrl = value;
+                            if (imageUrl.indexOf('.pdf') != -1) {
+                                imageUrl += '?format=jpg';
+                            }
+                            return imageUrl;
+                        },
+                        buildTitle: function (value, metadata, record) {
+                            var imageName = record.get('sourceFileName');
+                            return i18n.getKey('check') + ` < ${imageName} > ` + i18n.getKey('预览图');
+                        },
+                    }]
+            },
+            filterCfg: {
+                searchActionHandler: function (btn) {
+                    var dir = btn.ownerCt.ownerCt.getComponent('dir');
+                    if (dir.isValid()) {
+                        store.proxy.extraParams = {
+                            dirName: dir.getValue()
+                        };
+                        store.load();
+                    }
+                },
+                items: [
+                    {
+                        xtype: 'combo',
+                        text: '目录',
+                        fieldLabel: '图片服务器目录',
+                        valueField: 'value',
+                        displayField: 'display',
+                        itemId: 'dir',
+                        value: 'model-preview/data/image',
+                        width: 450,
+                        name: 'dirName',
+                        allowBlank: false,
+                        labelWidth: 150,
+                        editable: false,
+                        tipInfo: '额外需要查看的目录找后台开发人员添加',
+                        store: {
+                            xtype: 'store',
+                            fields: ['value', 'display'],
+                            data: [
+                                {
+                                    display: 'model-preview/data/image',
+                                    value: 'model-preview/data/image'
+                                },
+                                {
+                                    display: 'composingv2/template/page',
+                                    value: 'composingv2/template/page'
+                                },
+                                {
+                                    display: 'composingv2/template/impression',
+                                    value: 'composingv2/template/impression'
+                                }, {
+                                    display: 'composingv2/template/text',
+                                    value: 'composingv2/template/text'
+                                },
+                                {
+                                    display: "composingv2/template/description_page",
+                                    value: "composingv2/template/description_page",
+                                },
+                                {
+                                    display: "composingv2/template/extra_info_page",
+                                    value: "composingv2/template/extra_info_page",
+                                }
+                            ]
+                        },
+                        listeners: {
+                            change: function (field, newValue, oldValue) {
+                                console.log(field);
+                                var searchButton = field.ownerCt.getComponent('fieldContainer').getComponent('searchButton');
+                                searchButton.handler(searchButton);
+                            }
+                        }
+                    },
+                ]
+            }
+        });
+
+        /*      var page = Ext.create('Ext.container.Viewport', {
+                  layout: 'fit',
+                  items: [
+                      {
+                          xtype: 'grid',
+                          store: store,
+                          selType: 'checkboxmodel',
+                          columns: [],
+                          bbar: {
+                              xtype: 'pagingtoolbar',
+                              store: store,
+                              items: [
+                                  {
+                                      xtype: 'numberfield',
+                                      width: 60,
+                                      minValue: 1,
+                                      allowDecimals: false,
+                                      allowExponential: false,
+                                      fieldLabel: false,
+                                  },
+                                  {
+                                      xtype: 'combo',
+                                      fieldLabel: i18n.getKey('pageSize'),
+                                      labelWidth: 60,
+                                      width: 130,
+                                      editable: false,
+                                      queryMode: 'local',
+                                      value: store.pageSize,
+                                      valueField: 'value',
+                                      displayField: 'value',
+                                      listeners: {
+                                          change: function (comp, newValue) {
+                                              var store = comp.ownerCt.store;
+                                              var paging = comp.ownerCt;
+                                              //store.setPage
+                                              var pageSize = comp.getValue();
+                                              store.pageSize = pageSize;
+                                              //paging.doRefresh();
+                                              store.reload({
+                                                  params: {start: 0, limit: pageSize},
+                                                  callback: paging.doRefresh()
+                                              });
+                                          }
+                                      },
+                                      store: {
+                                          fields: [
+                                              {name: 'value', type: 'int'}
+                                          ],
+                                          data: [
+                                              {value: 20},
+                                              {value: 50},
+                                              {value: 75}
+                                          ]
+                                      }
+                                  }
+                              ],
+                          },
+                          tbar: [
+      ,
+                              {
+                                  xtype: 'button',
+                                  iconCls: 'icon_switch',
+                                  text: i18n.getKey('切换目录'),
+                                  handler: function (btn) {
+                                      var grid = btn.ownerCt.ownerCt;
+                                      var store = grid.store;
+                                      var dir = btn.ownerCt.getComponent('dir');
+                                      if (dir.isValid()) {
+                                          store.proxy.extraParams = {
+                                              dirName: dir.getValue()
+                                          };
+                                          store.load();
+                                      }
+                                  }
+                              },
+                              {
+                                  xtype: 'button',
+                                  iconCls: 'icon_export',
+                                  text: i18n.getKey('download'),
+                                  handler: function (btn) {
+                                      var grid = btn.ownerCt.ownerCt;
+                                      var selections = grid.getSelectionModel().getSelection();
+                                      if (selections.length > 0) {
+                                          for (var i = 0; i < selections.length; i++) {
+                                              var item = selections[i];
+                                              var fileName = item.get('name');
+                                              var fileUrl = item.get('url');
+                                              JSDownload(fileUrl, fileName);
+                                          }
+                                      }
+                                  }
+                              }
+                          ]
+                      }
+                  ]
+              });*/
+
+    })
+</script>
+<body>
+
+</body>
+</html>

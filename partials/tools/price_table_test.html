@@ -1,0 +1,175 @@
+<!-- Created by nan on 2025/4/24 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>placeHolder</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript">
+        Ext.onReady(function () {
+            // 'api/v2/products/143474941/pricing/list?versionedAttributeId=153704866&propertyModelId=154835009'
+            var localPriceStore = Ext.define('localPriceStore', {
+                extend: 'Ext.data.Store',
+                fields: ['result', 'currency', 'from', 'to', 'currencyEntity'],
+                proxy: {
+                    type: 'attribute_version_rest',
+                    url: null,
+                    reader: {
+                        type: 'json',
+                        root: 'data'
+                    }
+                },
+                autoLoad: false,
+                params: null,
+                constructor: function (config) {
+                    var me = this;
+                    if (config) {
+                        me.proxy.url = adminPath + `api/v2/products/${config.productId}/pricing/list?versionedAttributeId=${config.versionedAttributeId}&propertyModelId=${config.propertyModelId}`
+                    }
+                    me.callParent(config);
+                }
+            });
+            var page = Ext.create('Ext.container.Viewport', {
+                layout: 'border',
+                items: [
+                    {
+                        xtype: 'errorstrickform',
+                        region: 'north',
+                        width: '100%',
+                        layout: {
+                            type: 'vbox'
+                        },
+                        id: 'form',
+                        defaults: {
+                            allowBlank: false,
+                            margin: '5 25',
+                            width: 450
+                        },
+                        items: [
+                            {
+                                xtype: 'textfield',
+                                name: 'productId',
+                                itemId: 'productId',
+                                fieldLabel: '产品Id',
+                               // value: '143474941'
+                            },
+                            {
+                                xtype: 'textfield',
+                                name: 'versionedAttributeId',
+                                itemId: 'versionedAttributeId',
+                                fieldLabel: '属性版本Id',
+                                //value: '153704866'
+
+                            },
+                            {
+                                xtype: 'textfield',
+                                name: 'propertyModelId',
+                                itemId: 'propertyModelId',
+                                fieldLabel: 'propertyModelId',
+                                //value: '154835009'
+                            },
+                            {
+                                xtype: 'uxfieldcontainer',
+                                diyGetValue: function () {
+                                },
+                                items: [
+                                    {
+                                        xtype: 'button',
+                                        margin: '5 0 5 100',
+                                        iconCls: 'icon_test',
+                                        text: '添加价格表',
+                                        handler: function (btn) {
+                                            var container = Ext.getCmp('container');
+                                            var form = Ext.getCmp('form');
+                                            if (form.isValid()) {
+                                                var data = form.getValue();
+                                                var itemId = `${data.productId}_${data.versionedAttributeId}_${data.propertyModelId}`;
+                                                if (container.getComponent(itemId)) {
+                                                    Ext.Msg.alert('提示', '该组合已经在测试列表中');
+                                                } else {
+                                                    var store = Ext.create('localPriceStore', {
+                                                        versionedAttributeId: data.versionedAttributeId,
+                                                        propertyModelId: data.propertyModelId,
+                                                        productId: data.productId
+                                                    });
+                                                    container.add({
+                                                        xtype: 'grid',
+                                                        store: store,
+                                                        itemId: itemId,
+                                                        title: `价格表;productId:${data.productId};versionedAttributeId:${data.versionedAttributeId};propertyModelId:${data.propertyModelId}`,
+                                                        tbar: {
+                                                            items: [
+                                                                '->',
+                                                                {
+                                                                    xtype: 'button',
+                                                                    text: '更新价格表',
+                                                                    iconCls: 'icon_refresh',
+                                                                    handler: function (btn) {
+                                                                        var grid = btn.ownerCt.ownerCt;
+                                                                        grid.store.reload();
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        columns: [
+                                                            {
+                                                                text: '数量范围',
+                                                                flex: 1,
+                                                                dataIndex: 'from',
+                                                                sortable: false,
+                                                                renderer: function (value, metadata, record, rowIndex, colIndex, store, gridView) {
+                                                                    if (rowIndex == store.getCount() - 1) {
+                                                                        return `${record.get('from')} +`;
+                                                                    } else {
+                                                                        return `${record.get('from')} - ${record.get('to')}`;
+                                                                    }
+                                                                }
+                                                            },
+                                                            {
+                                                                text: '价格',
+                                                                flex: 1,
+                                                                dataIndex: 'result',
+                                                                sortable: false,
+                                                                renderer: function (value, metaData, record) {
+                                                                    return `${record.get('currencyEntity').symbolLeft}${record.get('result')}`;
+                                                                }
+                                                            }
+                                                        ]
+                                                    });
+                                                    store.load();
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        xtype: 'panel',
+                        region: 'center',
+                        flex: 1,
+                        id: 'container',
+                        itemId: 'container',
+                        defaults: {
+                            flex: 1,
+                        },
+                        layout: {
+                            type: "hbox",
+                        },
+                        items: []
+                    }
+                ]
+            });
+        })
+    </script>
+</head>
+<body>
+</body>
+</html>

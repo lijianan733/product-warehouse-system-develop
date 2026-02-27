@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="Argument.js"></script>
+<!--    <script type="text/javascript" src="argumentbuilder/LeftTree.js"></script>-->
+<!--    <script type="text/javascript" src="argumentbuilder/OutCenterPanel.js"></script>-->
+    <script type="text/javascript" src="argumentbuilder/ConditionValueEdit.js"></script>
+
+    <script type="text/javascript">
+        Ext.Loader.syncRequire([
+            'CGP.common.condition.view.ConditionFieldContainer'
+        ])
+        Ext.application({
+            requires: 'Ext.container.Viewport',
+            name: 'CGP.virtualcotainerobject',
+            appFolder: '../../app',
+            views:[],
+            controllers: [
+                'VirtualCotainerObject'
+            ],
+            launch: function () {
+                Ext.create('Ext.container.Viewport', {
+                    layout: 'border',
+                    items: [
+                        // {
+                        //     xtype: 'panel',
+                        //     title:'aaa',
+                        //     width:500,
+                        //     height:500,
+                        //     items: [
+                        //         {
+                        //             xtype: 'vcocombo',
+                        //             // fieldLabel: i18n.getKey('containerType'),
+                        //             itemId: 'containerType',
+                        //             displayField: 'description',
+                        //             valueField: '_id',
+                        //             editable: false,
+                        //             store: Ext.create('CGP.virtualcotainerobject.store.VirtualCotainerObject'),
+                        //             matchFieldWidth: false,
+                        //             multiSelect: false
+                        //         }
+                        //         // Ext.create("CGP.virtualcotainerobject.view.argumentbuilder.OutCenterPanel", {
+                        //         //     itemId: 'outCenterPanel',
+                        //         //     width:'100%',
+                        //         //     height:500,
+                        //         // })
+                        //     ]
+                        // }
+                        Ext.create("CGP.virtualcotainerobject.view.argumentbuilder.ConditionValueEdit", {
+                            itemId: 'generalArgument',
+                            // rtTypeId:133864,
+                            width: 1000,
+                            height:800,
+                        }),
+
+                        // Ext.create('CGP.materialviewtype.view.RtObjectTree')
+                    ]
+                });
+            }
+        })
+    </script>
+</head>
+<body>
+
+</body>
+</html>

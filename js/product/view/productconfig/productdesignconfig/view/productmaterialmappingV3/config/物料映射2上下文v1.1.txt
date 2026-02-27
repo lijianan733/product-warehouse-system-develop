@@ -1,0 +1,55 @@
+﻿(1) MaterialAttrMappingConfig.value  
+(2) UnassignBOMItemMappingConfig.generateObiQuantity 
+(3) FixedBOMItemMappingConfig.quantity 
+(4) OptionalBOMItemMappingConfig.quantity 
+(5) MaterialPredicate.condition 
+以上ValueEx的计算上下文是:
+{ 
+	属性id(ProductAttributeValue.attribute.id 数值类型) : 属性值(单选或非选择是ProductAttributeValue.value | 多选是ProductAttributeValue.optionId字符串数组)  
+}
+
+(1) UnassignBOMItemMappingConfig.bomItemMappingIndexExpression 
+以上Expression上下文和参数是
+context:
+{ 
+	属性id(ProductAttributeValue.attribute.id 数值类型) : 属性值(单选或非选择是ProductAttributeValue.value | 多选是ProductAttributeValue.optionId字符串数组)  
+}
+params: 
+{
+	index: 1, // 计算第 index 个OBI的表达式
+	generateObiQuantity: 1, // 一共生成OBI的数量
+}
+
+(1) ExcludeFilter.filter
+以上Expression上下文和参数是
+context:
+{ 
+	属性id(ProductAttributeValue.attribute.id 数值类型) : 属性值(单选或非选择是ProductAttributeValue.value | 多选是ProductAttributeValue.optionId字符串数组)  
+}
+
+测试
+http://localhost:18080/api/products/2502980/generateSkuProduct
+
+{"skuAttributeValues":[
+  	{"value":[2502805,2502806,2502807],"id":"2502801"},
+  	{"value":2502768,"id":"2502766"},
+  	{"value":"helloheiheihei","id":"2502716"},
+  	{"value":"2020/12/30","id":"2502796"},
+  	{"value":2502718,"id":"2502717"}
+]}
+
+(1) MaterialAttrMappingConfig.value  
+(2) UnassignBOMItemMappingConfig.generateObiQuantity 
+(3) FixedBOMItemMappingConfig.quantity 
+(4) OptionalBOMItemMappingConfig.quantity 
+(5) MaterialPredicate.condition 
+context：{"2502716":"helloheiheihei","2502717":"2502718"}
+
+(1) ExcludeFilter.filter
+context：{"2502716":"helloheiheihei","2502717":"2502718"}
+params: {"material":{"_id":"2502497","idReference":null,"clazz":"com.qpp.cgp.domain.bom.MaterialSpu","createdDate":null,"createdBy":null,"modifiedDate":1577411594880,"modifiedBy":"1828324","code":"johnnytest_3_mateiral","name":"johnnytest_3_mateiral","childItems":null,"defaultViewTypes":null,"parentMaterialType":null,"rtType":null,"rtObject":null,"spuRtTypeRtObject":null,"category":"2502189","categoryName":"johnnytest_material_category","leaf":true,"isOutSourcing":false,"multilingualKey":"com.qpp.cgp.domain.bom.Material"},"materialId":"2502497"}
+
+(1) UnassignBOMItemMappingConfig.bomItemMappingIndexExpression 
+以上Expression上下文和参数是
+context: {"2502716":"helloheiheihei","2502717":"2502718"}
+params: {"index": 1, "generateObiQuantity": 2}

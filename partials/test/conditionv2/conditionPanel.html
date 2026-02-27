@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="steps.css">
+    <script src="steps.js"></script>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ValueFieldV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ILogicalFieldV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionGrid.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionFieldContainer.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionTreeV2.js"></script>
+
+</head>
+<body>
+</body>
+<script>
+    Ext.Loader.syncRequire([
+        'CGP.common.conditionv2.view.*'
+    ])
+    Ext.onReady(function () {
+        //条件组件修改
+        var content = {
+            args: {
+                "context": {
+                    "pcsContext": {
+                        "7718083": 7718084
+                    },
+                    "attributeValueContext": {
+                        "7718083": 7718084
+                    },
+                    "propertyModelContext": {
+                        "_id": "10924860",
+                        "clazz": "com.qpp.cgp.domain.attributecalculate.PropertyModel",
+                        "modifiedDate": 1598487945646,
+                        "modifiedBy": "798",
+                        "productConfigId": "7718864",
+                        "configurableProductId": "7718864",
+                        "profileModels": [
+                            {
+                                "profile": {
+                                    "_id": "7962426",
+                                    "clazz": "com.qpp.cgp.domain.attributeconfig.AttributeProfile",
+                                    "multilingualKey": "com.qpp.cgp.domain.attributeconfig.AttributeProfile"
+                                },
+                                "isActive": true,
+                                "attributeList": [
+                                    {
+                                        "profileId": "7962426",
+                                        "groupName": "Easy",
+                                        "groupId": "7962425",
+                                        "skuAttributeId": 7718875,
+                                        "displayName": "WoodenSize",
+                                        "required": false,
+                                        "hidden": false,
+                                        "enable": true,
+                                        "valueType": "String",
+                                        "selectType": "SINGLE",
+                                        "attrOptions": [
+                                            {
+                                                "id": 7718084,
+                                                "name": "16mm Dice",
+                                                "displayValue": "16mm Dice",
+                                                "value": "16mm Dice",
+                                                "hidden": false,
+                                                "isSelected": true,
+                                                "sortOrder": 0,
+                                                "enable": true
+                                            },
+                                            {
+                                                "id": 7718085,
+                                                "name": "25mm Dice",
+                                                "displayValue": "25mm Dice",
+                                                "value": "25mm Dice",
+                                                "hidden": false,
+                                                "isSelected": false,
+                                                "sortOrder": 0,
+                                                "enable": true
+                                            },
+                                            {
+                                                "id": 7718086,
+                                                "name": "20mm Dice",
+                                                "displayValue": "20mm Dice",
+                                                "value": "20mm Dice",
+                                                "hidden": false,
+                                                "isSelected": false,
+                                                "sortOrder": 0,
+                                                "enable": true
+                                            }
+                                        ],
+                                        "isLegal": true,
+                                        "value": [
+                                            7718084
+                                        ],
+                                        "isDirty": true,
+                                        "isSku": true,
+                                        "sortOrder": 0,
+                                        "readOnly": false
+                                    }
+                                ]
+                            }
+                        ],
+                        "isLegal": true,
+                        "multilingualKey": "com.qpp.cgp.domain.attributecalculate.PropertyModel"
+                    }
+                }
+            }
+        };
+        var contextData = JSBuildProductContentData(133829, 'args.context');
+        var contextStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            storeId: 'contextStore',
+            data: contextData
+        });
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'errorstrickform',
+                    autoScroll: true,
+                    tbar: {
+                        text: 'Get',
+                        xtype: 'uxstandardtoolbar',
+                        hiddenButtons: ['search', 'clear'],
+                        btnCreate: {
+                            menu: [
+                                {
+                                    text: 'valueField',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var valueField = form.getComponent('valueField');
+                                        if (valueField.isValid()) {
+                                            var value = valueField.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'ilogicalfield',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfield = form.getComponent('ilogicalfield');
+                                        if (ilogicalfield.isValid()) {
+                                            var value = ilogicalfield.diyGetValue ? ilogicalfield.diyGetValue() : ilogicalfield.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiongrid_v2');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'conditionTree',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiontree');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'conditionfieldcontainer',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditionfieldcontainer');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                        }
+                                    }
+                                }
+                            ],
+                        },
+                        btnDelete: {
+                            text: 'Set',
+                            menu: [
+                                {
+                                    text: 'valueField',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var valueField = form.getComponent('valueField');
+                                        var data = {
+                                            "clazz": "ProductAttributeValue",
+                                            "attributeId": 133722
+                                        };
+                                        valueField.setValue(data || window.localData);
+                                    }
+                                }, {
+                                    text: 'ilogicalfield',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfield = form.getComponent('ilogicalfield');
+                                        var data = {
+                                            "clazz": "CompareOperation",
+                                            "operator": "==",
+                                            "source": {
+                                                "clazz": "ProductAttributeValue",
+                                                "attributeId": 133726
+                                            },
+                                            "value": {
+                                                "clazz": "ConstantValue",
+                                                "valueType": "String",
+                                                "value": "1211"
+                                            }
+                                        };
+                                        ilogicalfield.diySetValue(data || window.localData);
+                                    }
+                                },
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiongrid_v2');
+                                        var data = {
+                                            "clazz": "LogicalOperation",
+                                            "operator": "AND",
+                                            "expressions": [
+                                                {
+                                                    "clazz": "CompareOperation",
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": "133723"
+                                                    },
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "133725"
+                                                    },
+                                                    "operator": "!="
+                                                },
+                                                {
+                                                    "clazz": "CompareOperation",
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": "133722"
+                                                    },
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 12311
+                                                    },
+                                                    "operator": "=="
+                                                },
+                                                {
+                                                    "clazz": "CompareOperation",
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": "134991"
+                                                    },
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "1111111111"
+                                                    },
+                                                    "operator": "=="
+                                                },
+                                                {
+                                                    "clazz": "IntervalOperation",
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": "133720"
+                                                    },
+                                                    "operator": "[min,max)",
+                                                    "min": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 123
+                                                    },
+                                                    "max": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 111111
+                                                    }
+                                                },
+                                                {
+                                                    "clazz": "RangeOperation",
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": "133723"
+                                                    },
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "[\"133724\",\"133725\"]"
+                                                    },
+                                                    "operator": "NotIn"
+                                                }
+                                            ]
+                                        };
+                                        conditiongrid_v2.diySetValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'conditionfieldcontainer',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditionfieldcontainer = form.getComponent('conditionfieldcontainer');
+                                        var data = {
+                                            "operator": "AND",
+                                            "clazz": "LogicalOperation",
+                                            "expressions": [
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133723
+                                                    },
+                                                    "operator": "!=",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "133725"
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133722
+                                                    },
+                                                    "operator": "==",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 12311
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 134991
+                                                    },
+                                                    "operator": "==",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "1111111111"
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133720
+                                                    },
+                                                    "operator": "[min,max)",
+                                                    "clazz": "IntervalOperation",
+                                                    "min": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 123
+                                                    },
+                                                    "max": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 111111
+                                                    }
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133723
+                                                    },
+                                                    "operator": "NotIn",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Array",
+                                                        "value": "[\"133724\",\"133725\"]"
+                                                    },
+                                                    "clazz": "RangeOperation"
+                                                }
+                                            ],
+                                            "conditionType": "complex"
+                                        };
+                                        conditionfieldcontainer.diySetValue ?
+                                            conditionfieldcontainer.diySetValue(window.localData || data) :
+                                            conditionfieldcontainer.setValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'conditiontree',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiontree = form.getComponent('conditiontree');
+                                        var data = {
+                                            "operator": "AND",
+                                            "clazz": "LogicalOperation",
+                                            "expressions": [
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133723
+                                                    },
+                                                    "operator": "!=",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "133725"
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133722
+                                                    },
+                                                    "operator": "==",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 12311
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 134991
+                                                    },
+                                                    "operator": "==",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "String",
+                                                        "value": "1111111111"
+                                                    },
+                                                    "clazz": "CompareOperation"
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133720
+                                                    },
+                                                    "operator": "[min,max)",
+                                                    "clazz": "IntervalOperation",
+                                                    "min": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 123
+                                                    },
+                                                    "max": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Number",
+                                                        "value": 111111
+                                                    }
+                                                },
+                                                {
+                                                    "source": {
+                                                        "clazz": "ProductAttributeValue",
+                                                        "attributeId": 133723
+                                                    },
+                                                    "operator": "NotIn",
+                                                    "value": {
+                                                        "clazz": "ConstantValue",
+                                                        "valueType": "Array",
+                                                        "value": "[\"133724\",\"133725\"]"
+                                                    },
+                                                    "clazz": "RangeOperation"
+                                                }
+                                            ],
+                                            "conditionType": "complex"
+                                        };
+                                        conditiontree.diySetValue ?
+                                            conditiontree.diySetValue(window.localData || data) :
+                                            conditiontree.setValue(window.localData || data);
+                                    }
+                                }
+                            ],
+                        }
+                    },
+                    layout: 'vbox',
+                    items: [
+                        {
+                            xtype: 'valuefieldv2',
+                            width: 400,
+                            itemId: 'valueField',
+                            contextStore: contextStore
+                        },
+                        {
+                            xtype: 'ilogicalfieldv2',
+                            margin: '0 50',
+
+                            width: 400,
+                            allowBlank: false,
+                            contextStore: contextStore,
+                            itemId: 'ilogicalfield',
+                        },
+                        {
+                            xtype: 'conditiongrid_v2',
+                            margin: '0 50',
+                            width: 1000,
+                            valueAllowBlank: true,
+                            allowBlank: false,
+                            contextStore: contextStore,
+                            itemId: 'conditiongrid_v2',
+                        },
+                        {
+                            title: i18n.getKey('条件'),
+                            xtype: 'condition_field_container',
+                            name: 'conditionfieldcontainer',
+                            itemId: 'conditionfieldcontainer',
+                            width: 1000,
+                            fieldLabel: i18n.getKey('condition'),
+                            margin: '0 5 0 5',
+                            contextStore: contextStore,
+                            contentTemplate: {},
+                        },
+                        {
+                            xtype: 'condition_tree_v2',
+                            width: 1000,
+                            height: 500,
+                            itemId: 'conditiontree',
+                            margin: '10 50',
+                            contextStore: contextStore,
+                        },
+                        {
+                            xtype: 'treepanel',
+                            height: 350,
+                            width: '100%',
+                            lines: true,
+                            store: Ext.create('Ext.data.TreeStore', {
+                                root: {
+                                    expanded: true,
+                                    children: [
+                                        {text: "detention", leaf: true},
+                                        {
+                                            text: "homework", expanded: true, children: [
+                                                {text: "book report", leaf: true},
+                                                {text: "algebra", leaf: true}
+                                            ]
+                                        },
+                                        {text: "buy lottery tickets", leaf: true}
+                                    ]
+                                }
+                            }),
+                            columns: [
+                                {
+                                    xtype: 'treecolumn',
+                                    dataIndex: 'text',
+                                },
+                            ]
+                        }
+                    ]
+                }
+            ]
+        });
+    })
+</script>
+</html>

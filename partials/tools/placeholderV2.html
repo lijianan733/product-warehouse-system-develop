@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>placeHolder</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../js/tools/placeHolder/Main.js"></script>
+    <script type="text/javascript">
+        Ext.onReady(function () {
+            var page = Ext.create('Ext.container.Viewport', {
+                layout: 'fit',
+                items:[
+                    Ext.create('CGP.tools.placeHolder.Main')
+                ]
+            });
+        })
+    </script>
+</head>
+<body>
+<!--<textarea id="txtSvg" rows="20" cols="150"></textarea>-->
+<!--<br>-->
+<!--<div align="left"><input type="file" name="svgfile" id="svgfile" accept=".svg,.SVG"/>-->
+<!--    <input id="btnLoad" type="button" value="加载"/>-->
+<!--    CSS筛选器：<input id="txtSelector" type="text" value="rect.st0"/>-->
+<!--</div>-->
+<!--<br>-->
+<!--<fieldset style="border-radius: 8px; padding: 10px; width: 1043px;">-->
+<!--    <legend>属性操作:</legend>-->
+<!--    <div id="operateContain">-->
+<!--        <div id="divTemplate">-->
+<!--            操作：<select>-->
+<!--            <option value="add">add</option>-->
+<!--            <option value="delete">delete</option>-->
+<!--        </select>-->
+<!--            属性名：<input type="text" value=""/>-->
+<!--            属性值：<input type="text" value=""/>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</fieldset>-->
+<!--<br>-->
+<!--<fieldset style="border-radius: 8px; padding: 10px; width: 1043px;">-->
+<!--    <legend>边界矩形:</legend>-->
+<!--    <input id="btnExecute" type="button" value="取边界矩形"/>-->
+<!--</fieldset>-->
+<!--<br>-->
+<!--<fieldset style="border-radius: 8px; padding: 10px; width: 1043px;">-->
+<!--    <legend>旋转:</legend>-->
+<!--    <select id="selCentral">-->
+<!--        <option value="c">中心</option>-->
+<!--        <option value="lt">左上</option>-->
+<!--    </select>-->
+<!--    旋转<select id="selAngle">-->
+<!--    <option value="0">0</option>-->
+<!--    <option value="90">90</option>-->
+<!--    <option value="-90">-90</option>-->
+<!--    <option value="180">180</option>-->
+<!--</select>-->
+
+<!--    <input id="btnRotate" type="button" value="加旋转矩形"/>-->
+<!--</fieldset>-->
+<!--<br>-->
+
+<!--<input id="btnCopy" type="button" value="复制"/>-->
+<!--<select id="selElement">-->
+<!--    <option>SVG</option>-->
+<!--    <option>Rects</option>-->
+<!--</select>-->
+<!--<br><br>-->
+<!--<div id="divView">-->
+
+<!--</div>-->
+<!--<textarea id="txtaResult" rows="20" cols="150"></textarea>-->
+<script>
+
+    $(function () {
+        //上传按钮点击事件
+        $("#svgfile").change(function () {
+            var resultFile = document.getElementById('svgfile').files[0];
+            if (resultFile) {
+                var reader = new FileReader(), fileText = '';
+                reader.readAsText(resultFile, 'UTF-8');
+                reader.onload = function (e) {
+                    fileText += this.result;
+                    $("#txtSvg").val(fileText)
+                };
+            }
+        });
+
+        //加载svg按钮事件
+        var loadSvg = function () {
+            var svg = $('#txtSvg').val();
+            $('#divView').html(svg);
+            var svg = $('#divView').children("svg");
+            if (svg.length > 0) {
+                var g = document.createElement("g");
+                g.id = 'rectGroup';
+                svg[0].append(g);
+            }
+        };
+        $("#btnLoad").click(loadSvg);
+
+        //执行按钮事件
+        $("#btnExecute").click(function () {
+            loadSvg();
+            var selector = $('#txtSelector').val();
+            var rects = "";
+            var svgRect = $('#divView')[0].getBoundingClientRect();
+            var rectGroup = $('#rectGroup');
+            if ($(selector).length <= 0) {
+                alert('选择器未匹配到任何元素');
+                return false;
+            }
+            $(selector).each(function (index, item) {
+                var itemRect = item.getBoundingClientRect();
+                var rect = document.createElement("rect");
+                rect.id = 'content' + (index + 1);
+                // rect.x = itemRect.left.toString();
+                // rect.y = itemRect.top.toString();
+                rect.x = (itemRect.left - svgRect.left + 0.5).toFixed(2).toString();
+                rect.y = (itemRect.top - svgRect.top + 0.5).toFixed(2).toString();
+                rect.width = (itemRect.width - 1).toFixed(2).toString();
+                rect.height = (itemRect.height - 1).toFixed(2).toString();
+                rect.class = item.classList.value;
+                rects += rect.outerHTML;
+                // rects += '<rect id="content' + (index + 1) + '" x="' + (itemRect.left - svgRect.left + 0.5).toFixed(2) + '" y="' + (itemRect.top - svgRect.top + 0.5).toFixed(2) + '" width="' + (itemRect.width - 1).toFixed(2) + '" height="' + (itemRect.height - 1).toFixed(2) + '" class="' + item.classList.value + '"></rect>';
+            })
+            $('#rectGroup').html(rects);
+        });
+
+        //旋转按钮事件
+        $("#btnRotate").click(function () {
+            loadSvg();
+            var selector = $('#txtSelector').val();
+            var angle = $('#selAngle').val();
+            var central = $('#selCentral').val();
+            var newEls = '';
+            if (angle == '0')
+                return;
+            if ($(selector).length <= 0) {
+                alert('选择器未匹配到任何元素');
+                return false;
+            }
+            $(selector).each(function (index, item) {
+                var transform = 'rect';
+                //设置坐标
+                if (central == 'c') {
+                    cx = (item.x.baseVal.value + item.width.baseVal.value / 2).toFixed(2);
+                    cy = (item.y.baseVal.value + item.height.baseVal.value / 2).toFixed(2);
+                    if (angle == '90' || angle == '-90') {
+                        var ox = item.x.baseVal.value;
+                        var oy = item.y.baseVal.value;
+                        item.x.baseVal.value = (ox - (item.height.baseVal.value - item.width.baseVal.value) / 2).toFixed(2);
+                        item.y.baseVal.value = (oy + (item.height.baseVal.value - item.width.baseVal.value) / 2).toFixed(2);
+                    }
+                    transform = 'rect transform="rotate(' + angle + ' ' + cx + ' ' + cy + ')" ';
+                } else if (central == 'lt') {
+                    transform = 'rect transform="rotate(' + angle + ' ' + item.x.baseVal.value + ' ' + item.y.baseVal.value + ')" ';
+                    if (angle == '90') {
+                        item.x.baseVal.value = item.x.baseVal.value - item.height.baseVal.value;
+                    } else if (angle == '-90') {
+                        item.y.baseVal.value = item.y.baseVal.value - item.width.baseVal.value;
+                    } else if (angle == '180') {
+                        item.x.baseVal.value = item.x.baseVal.value - item.width.baseVal.value;
+                        item.y.baseVal.value = item.y.baseVal.value - item.height.baseVal.value;
+                    }
+                }
+                //90 -90度对换width、height
+                if (angle == '90' || angle == '-90') {
+                    var temp = item.width.baseVal.value;
+                    item.width.baseVal.value = item.height.baseVal.value;
+                    item.height.baseVal.value = temp;
+                }
+
+                var itemHtml = item.outerHTML;
+                itemHtml = itemHtml.replace('rect', transform)//
+                newEls += itemHtml;
+            });
+            $('#rectGroup').html(newEls);
+        });
+
+        //拷贝按钮事件
+        $('#btnCopy').click(function () {
+            if ($(rectGroup).html().length <= 0) {
+                alert('处理结果无任何元素');
+                return false;
+            }
+            var copyTarget = $('#selElement').val();
+            if (copyTarget == 'SVG') {
+                $('#txtaResult').val($('#divView').html());
+            } else if (copyTarget == 'Rects') {
+                $('#txtaResult').val($('#rectGroup').html());
+            }
+            var result = document.getElementById("txtaResult");
+
+            result.select();
+            document.execCommand("Copy");
+        })
+    });
+</script>
+</body>
+</html>

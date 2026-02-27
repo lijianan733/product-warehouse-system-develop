@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="steps.css">
+    <script src="steps.js"></script>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionGrid.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionFieldContainer.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/DiyExpressionContainer.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ILogicalFieldV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionTreeV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/AttributeGridCombo.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/KeyToConditionForm.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/KeyToConditionGrid.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/ConditionFieldV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/condition/model/ContentAttributeModel.js"></script>
+    <script type="text/javascript" src="../../../js/common/condition/store/ContentAttributeStore.js"></script>
+    <script type="text/javascript" src="../../../js/common/conditionv2/view/KeyValueField.js"></script>
+    <script type="text/javascript" src="configData.js"></script>
+</head>
+<body>
+</body>
+<script>
+    Ext.onReady(function () {
+        adminPath = 'https://dev-sz-qpson-nginx.qppdev.com/cgp-rest/';
+        //条件组件修改
+        var contextData = JSBuildProductContentData(133829, 'args.context');
+        var contextStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            storeId: 'contextStore',
+            data: contextData
+        });
+        //profile类型的store数据
+        var profileContextData = {
+            args: {
+                context: {
+                    profileContext: {
+                        currentProfile: {
+                            profileId: [],
+                            attributeValues: []
+                        },
+                        profileAttributeValues: {
+                            16427698: {
+                                18494886: {
+                                    Value: 123
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        var profileUrl = 'https://dev-sz-qpson-nginx.qppdev.com/cgp-rest/api/attributeProfile' +
+            '?page=1&start=0&limit=25&filter=[{"name":"productId","value":133829,"type":"number"}]';
+        var profileData = null;
+        JSAjaxRequest(profileUrl, 'GET', false, null, null, function (require, success, response) {
+            if (success) {
+                var responseText = Ext.JSON.decode(response.responseText);
+                profileData = responseText.data.content;
+            }
+        });
+        /**
+         *     ["16427698"].indexOf(args.context.profileContext.currentProfile.profileId)
+         *     (args.context.profileContext.profileAttributeValues['16427698']['18494886']['Value'] == 123)
+         */
+        var attributeArr = [];
+        profileData.map(function (item) {
+            var profileId = item._id;
+            profileContextData.args.context.profileContext.profileAttributeValues[profileId] = {};
+            var attributes = [];
+            for (var i = 0; i < item.groups.length; i++) {
+                attributes = attributes.concat(item.groups[i].attributes);
+            }
+            attributes.map(function (item) {
+                var attributeId = item.attribute.id;
+                var attribute = item.attribute;
+                [profileId][attributeId] = item.attribute;
+                attributeArr.push({
+                    key: attributeId,
+                    type: 'attribute',
+                    valueType: attribute.valueType,
+                    selectType: attribute.selectType,
+                    attrOptions: attribute.options,
+                    required: item.required,
+                    displayName: item.displayName + '(属性Id:' + attribute.id + ')',//Sku属性
+                    path: `args.context.profileContext.profileAttributeValues["${profileId}"]`,
+                    attributeInfo: item
+                });
+            })
+        })
+        var profileContextStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            storeId: 'contextStore2',
+            data: attributeArr
+        });
+        var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+            contextStore: profileContextStore
+        });
+        var profileTreeStore = mainController.buildTreeStore('root', '133829' + '_treeContextStore');
+        var controller = Ext.create('CGP.common.condition.controller.Controller');
+        var idContentStore = controller.buildSubStore(contextStore, 'skuId');
+        console.log(idContentStore)
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'errorstrickform',
+                    autoScroll: true,
+                    tbar: {
+                        text: 'Get',
+                        xtype: 'uxstandardtoolbar',
+                        hiddenButtons: ['search', 'clear'],
+                        btnCreate: {
+                            text: 'get',
+                            menu: [
+                                {
+                                    text: 'valuefieldv2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var valuefieldv2 = form.getComponent('valuefieldv2');
+                                        if (valuefieldv2.isValid()) {
+                                            var value = valuefieldv2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'ilogicalfieldV2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfieldv2 = form.getComponent('ilogicalfieldv2');
+                                        if (ilogicalfieldv2.isValid()) {
+                                            var value = ilogicalfieldv2.diyGetValue ? ilogicalfieldv2.diyGetValue() : ilogicalfieldv2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'ilogicalfield',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfield = form.getComponent('ilogicalfield');
+                                        if (ilogicalfield.isValid()) {
+                                            var value = ilogicalfield.diyGetValue ? ilogicalfield.diyGetValue() : ilogicalfield.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'diy_expression_container',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfield = form.getComponent('diy_expression_container');
+                                        if (ilogicalfield.isValid()) {
+                                            var value = ilogicalfield.diyGetValue ? ilogicalfield.diyGetValue() : ilogicalfield.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiongrid_v2');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'conditionfieldcontainer',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditionfieldcontainer');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'conditionTree',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiontree');
+                                        if (conditiongrid_v2.isValid()) {
+                                            var value = conditiongrid_v2.diyGetValue ? conditiongrid_v2.diyGetValue() : conditiongrid_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'key-condition-field',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var key_to_condition_form = form.getComponent('key_to_condition_form');
+                                        if (key_to_condition_form.isValid()) {
+                                            var value = key_to_condition_form.diyGetValue ? key_to_condition_form.diyGetValue() : key_to_condition_form.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'condition_field_v2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var condition_field_v2 = form.getComponent('condition_field_v2');
+                                        if (condition_field_v2.isValid()) {
+                                            var value = condition_field_v2.diyGetValue ? condition_field_v2.diyGetValue() : condition_field_v2.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'key_to_condition_form',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var key_to_condition_form = form.getComponent('key_to_condition_form');
+                                        if (key_to_condition_form.isValid()) {
+                                            var value = key_to_condition_form.diyGetValue ? key_to_condition_form.diyGetValue() : key_to_condition_form.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'key-condition-grid',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var key_to_condition_grid = form.getComponent('key_to_condition_grid');
+                                        if (key_to_condition_grid.isValid()) {
+                                            var value = key_to_condition_grid.diyGetValue ? key_to_condition_grid.diyGetValue() : key_to_condition_grid.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore,
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                },
+                                {
+                                    text: 'key_value_field',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var key_value_field = form.getComponent('key_value_field');
+                                        if (key_value_field.isValid()) {
+                                            var value = key_value_field.diyGetValue ? key_value_field.diyGetValue() : key_value_field.getValue();
+                                            window.localData = value;
+                                            var mainController = Ext.create('CGP.common.conditionv2.controller.MainController', {
+                                                contextStore: contextStore
+                                            });
+                                            var expression = mainController.builderController(value).generate();
+                                            console.log(expression);
+                                            console.log(value);
+                                        }
+                                    }
+                                }
+                            ],
+                        },
+                        btnDelete: {
+                            text: 'Set',
+                            menu: [
+                                {
+                                    text: 'valuefieldv2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var valuefieldv2 = form.getComponent('valuefieldv2');
+                                        var data = {
+                                            "clazz": "ProductAttributeValue",
+                                            "attributeId": 133722
+                                        };
+                                        valuefieldv2.setValue(data || window.localData);
+                                    }
+                                },
+                                {
+                                    text: 'ilogicalfieldV2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfieldv2 = form.getComponent('ilogicalfieldv2');
+                                        var data = configData.ilogicalfieldv2;
+                                        ilogicalfieldv2.setValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'diy_expression_container',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var ilogicalfieldv2 = form.getComponent('diy_expression_container');
+                                        var data = configData.diy_expression_container;
+                                        ilogicalfieldv2.setValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'condition',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiongrid_v2 = form.getComponent('conditiongrid_v2');
+                                        var data = configData.conditiongrid_v2;
+                                        conditiongrid_v2.diySetValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'condition_tree_v2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var conditiontree = form.getComponent('conditiontree');
+                                        var data = configData.condition_tree_v2;
+                                        conditiontree.diySetValue ?
+                                            conditiontree.diySetValue(window.localData || data) :
+                                            conditiontree.setValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'conditionfieldcontainer',
+                                    menu: [
+                                        {
+                                            text: 'simple',
+                                            handler: function (btn) {
+                                                var conditionfieldcontainer = Ext.getCmp('conditionfieldcontainer');
+                                                var data = configData.conditionfieldcontainer_simple;
+                                                conditionfieldcontainer.diySetValue ?
+                                                    conditionfieldcontainer.diySetValue(data) :
+                                                    conditionfieldcontainer.setValue(data);
+                                            }
+                                        },
+                                        {
+                                            text: 'complex',
+                                            handler: function (btn) {
+                                                var conditionfieldcontainer = Ext.getCmp('conditionfieldcontainer');
+                                                var data = configData.conditionfieldcontainer_complex;
+                                                conditionfieldcontainer.diySetValue ?
+                                                    conditionfieldcontainer.diySetValue(data) :
+                                                    conditionfieldcontainer.setValue(data);
+                                            }
+                                        },
+                                        {
+                                            text: 'diyCondition',
+                                            handler: function (btn) {
+                                                var conditionfieldcontainer = Ext.getCmp('conditionfieldcontainer');
+                                                var data = configData.conditionfieldcontainer_diy;
+                                                conditionfieldcontainer.diySetValue ?
+                                                    conditionfieldcontainer.diySetValue(data) :
+                                                    conditionfieldcontainer.setValue(data);
+                                            }
+                                        },
+                                    ]
+                                },
+                                {
+                                    text: 'condition_field_v2',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerButton.ownerCt.ownerCt;
+                                        var condition_field_v2 = form.getComponent('condition_field_v2');
+                                        var data = configData.condition_field_v2;
+                                        condition_field_v2.setValue(window.localData || data);
+                                    }
+                                },
+                                {
+                                    text: 'key_to_condition_form',
+                                    handler: function (btn) {
+                                        var key_to_condition_form = Ext.getCmp('key_to_condition_form');
+                                        var data = configData.key_to_condition_form;
+                                        key_to_condition_form.diySetValue ?
+                                            key_to_condition_form.diySetValue(data) :
+                                            key_to_condition_form.setValue(data);
+                                    }
+                                },
+                                {
+                                    text: 'key_to_condition_grid',
+                                    handler: function (btn) {
+                                        var key_to_condition_grid = Ext.getCmp('key_to_condition_grid');
+                                        var data = configData.key_to_condition_grid;
+                                        key_to_condition_grid.diySetValue ?
+                                            key_to_condition_grid.diySetValue(data) :
+                                            key_to_condition_grid.setValue(data);
+                                    }
+                                },
+                                {
+                                    text: 'key_value_field',
+                                    handler: function (btn) {
+                                        var key_value_field = Ext.getCmp('key_value_field');
+                                        var data = configData.key_value_field;
+                                        key_value_field.diySetValue ?
+                                            key_value_field.diySetValue(data) :
+                                            key_value_field.setValue(data);
+                                    }
+                                }
+                            ],
+                        }
+                    },
+                    layout: 'column',
+                    defaults: {
+                        margin: '5 25',
+                        width: '50%',
+                        allowBlank: false,
+                    },
+                    items: [
+                        {
+                            xtype: 'jsonpathtreecombo',
+                            emptyText: '选择上下文显示具体格式',
+                            padding: 0,
+                            margin: '5 5',
+                            flex: 1,
+                            allowBlank: true,
+                            multiselect: false,
+                            matchFieldWidth: false,
+                            itemId: 'context',
+                            fieldLabel: i18n.getKey('profile上下文'),
+                            store: profileTreeStore,
+                            setValue: function (value) {
+                                var me = this;
+                                var arr = [];
+                                var record = me.tree.getView().getSelectionModel().getSelection()[0];
+                                if (record) {
+                                    do {
+                                        if (record.isLeaf()) {
+                                            arr.push('["' + record.get('text').trim() + '"]');
+                                        } else {
+                                            arr.push(record.get('text').trim());
+                                        }
+                                        record = record.parentNode;
+                                    } while (!record.isRoot());
+                                    arr = arr.reverse();
+                                    var str = arr.pop();
+                                    value = arr.join('.') + str + '.value';
+                                    //这里强行调用指定方法，由于是强行写的的，没有EXT类继承体系中的相关字段，无法调用me.callParent
+                                    Ext.form.field.Text.prototype.setValue.apply(this, [value] || []);
+                                } else {
+                                    Ext.form.field.Text.prototype.setValue.apply(this, [value] || []);
+                                }
+                            },
+                        },
+                        {
+                            xtype: 'attribute_grid_combo',
+                            fieldLabel: i18n.getKey('属性值'),
+                            name: 'attributeId',
+                            itemId: 'attributeId',
+                            allowBlank: false,
+                            haveReset: true,
+                            editable: false,
+                            store: contextStore,
+
+                        },
+                        {
+                            xtype: 'valuefieldv2',
+                            width: 450,
+                            itemId: 'valuefieldv2',
+                            contextStore: contextStore,
+                            initBaseConfig: {
+                                clazzReadOnly: false,//是否只能为固定数据类型
+                                defaultClass: 'ConstantValue',//ConstantValue,ProductAttributeValue,ContextPathValue,CalculationValue，
+                                defaultValueType: 'String',
+                                valueTypeReadOnly: true,
+                            }
+                        },
+                        {
+                            xtype: 'ilogicalfieldv2',
+                            margin: '0 50',
+                            width: 400,
+                            allowBlank: false,
+                            contextStore: contextStore,
+                            itemId: 'ilogicalfieldv2',
+                        },
+                        {
+                            xtype: 'diy_expression_container',
+                            width: 800,
+                            height: 350,
+                            itemId: 'diy_expression_container',
+                            name: 'diy_expression_container',
+                            contextStore: contextStore,
+                        },
+                        {
+                            xtype: 'condition_tree_v2',
+                            width: 1000,
+                            itemId: 'conditiontree',
+                            margin: '10 50',
+                            fieldLabel: i18n.getKey('conditiontree'),
+                            contextStore: contextStore,
+                            contextData: contextData,
+                        },
+                        {
+                            xtype: 'conditiongrid_v2',
+                            margin: '0 50',
+                            itemId: 'conditiongrid_v2',
+                            width: 1000,
+                            valueAllowBlank: true,
+                            allowBlank: false,
+                            contextStore: contextStore,
+                            contextData: contextData,
+                        },
+                        {
+                            xtype: 'condition_field_container',
+                            name: 'conditionfieldcontainer',
+                            itemId: 'conditionfieldcontainer',
+                            id: 'conditionfieldcontainer',
+                            width: 1000,
+                            fieldLabel: i18n.getKey('三合一'),
+                            margin: '0 5 50 5',
+                            contextStore: contextStore,
+                            contextData: contextData,
+                            contentTemplate: {},
+                        },
+                        {
+                            xtype: 'condition_field_v2',
+                            name: 'condition_field_v2',
+                            itemId: 'condition_field_v2',
+                            fieldLabel: i18n.getKey('condition_field_v2'),
+                            id: 'condition_field_v2',
+                            width: 450,
+                            allowBlank: false,
+                            condition_field_container_config: {
+                                resultClazz: 'ValueExDto',
+                                contextStore: contextStore,
+                            }
+                        },
+                        {
+                            xtype: 'key_to_condition_form',
+                            itemId: 'key_to_condition_form',
+                            id: 'key_to_condition_form',
+                            width: 1000,
+                            contextStore: contextStore,
+                            contextData: contextData,
+                            selectType: 'SINGLE',
+                            valueType: 'String',
+                            attrOptions: [
+                                {
+                                    "id": 7718084,
+                                    "name": "16mm Dice",
+                                    "displayValue": "16mm Dice",
+                                    "value": "16mm Dice",
+                                    "hidden": false,
+                                    "isSelected": true,
+                                    "sortOrder": 0,
+                                    "enable": true
+                                },
+                                {
+                                    "id": 7718085,
+                                    "name": "25mm Dice",
+                                    "displayValue": "25mm Dice",
+                                    "value": "25mm Dice",
+                                    "hidden": false,
+                                    "isSelected": false,
+                                    "sortOrder": 0,
+                                    "enable": true
+                                },
+                                {
+                                    "id": 7718086,
+                                    "name": "20mm Dice",
+                                    "displayValue": "20mm Dice",
+                                    "value": "20mm Dice",
+                                    "hidden": false,
+                                    "isSelected": false,
+                                    "sortOrder": 0,
+                                    "enable": true
+                                }
+                            ],
+                            outputValueFieldConfig: {
+                                maxWidth: 650,
+                            },//输出值的组件配置
+                            conditionFieldConfig: null,//条件组件配置
+                        },
+                        {
+                            xtype: 'key_to_condition_grid',
+                            itemId: 'key_to_condition_grid',
+                            id: 'key_to_condition_grid',
+                            width: 1000,
+                            fieldLabel: i18n.getKey('key_to_condition _grid'),
+                            defaultReturnValue: {
+                                "clazz": "IfCondition",
+                                "statement": {
+                                    "clazz": "ReturnStructure",
+                                    "value": {
+                                        "clazz": "ConstantValue",
+                                        "valueType": "Boolean",
+                                        "value": true
+                                    }
+                                },
+                                "condition": null
+                            },
+                            winConfig: {
+                                formConfig: {
+                                    valueType: 'String',
+                                    selectType: 'SINGLE',
+                                    attrOptions: [
+                                        {
+                                            "id": 7718084,
+                                            "name": "16mm Dice",
+                                            "displayValue": "16mm Dice",
+                                            "value": "16mm Dice",
+                                            "hidden": false,
+                                            "isSelected": true,
+                                            "sortOrder": 0,
+                                            "enable": true
+                                        },
+                                        {
+                                            "id": 7718085,
+                                            "name": "25mm Dice",
+                                            "displayValue": "25mm Dice",
+                                            "value": "25mm Dice",
+                                            "hidden": false,
+                                            "isSelected": false,
+                                            "sortOrder": 0,
+                                            "enable": true
+                                        },
+                                        {
+                                            "id": 7718086,
+                                            "name": "20mm Dice",
+                                            "displayValue": "20mm Dice",
+                                            "value": "20mm Dice",
+                                            "hidden": false,
+                                            "isSelected": false,
+                                            "sortOrder": 0,
+                                            "enable": true
+                                        }
+                                    ],
+                                }
+                            },
+                            contextStore: contextStore,
+                            contextData: contextData,
+                        },
+                        {
+                            xtype: 'key_value_field',
+                            itemId: 'key_value_field',
+                            id: 'key_value_field',
+                            width: 450,
+                            allowBlank: false,
+                            returnType: 'ValueExDto',//'ValueExDto' ||'ExpressionDto',
+                            valueType: 'String',
+                            fieldLabel: i18n.getKey('key_value_field'),
+                            key_to_condition_grid_config: {
+                                winConfig: {
+                                    formConfig: {
+                                        selectType: 'NON',
+                                    }
+                                },
+                                contextStore: contextStore,
+                            }
+                        }
+                    ]
+                }
+            ]
+        });
+    })
+</script>
+</html>

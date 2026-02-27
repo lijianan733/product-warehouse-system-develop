@@ -1,0 +1,1117 @@
+<!-- Created by nan on 2022/6/16 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="stepv2.css">
+    <script src="stepv2.js"></script>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepBar.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepPanel.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepItemV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepBarV2.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepItemContainer.js"></script>
+    <script type="text/javascript" src="../../../js/common/stepv2/StepPanelV2.js"></script>
+    <title>Title</title>
+</head>
+<style>
+</style>
+<body>
+
+</body>
+<script>
+    Ext.onReady(function () {
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'form',
+                    autoScroll: true,
+                    layout: 'column',
+                    defaults: {
+                        margin: '25 25'
+                    },
+                    items: [
+                        {
+                            xtype: 'step_item_v2',
+                            width: 100,
+                            height: 25,
+                            handler: function (field) {
+                                console.log(field);
+                                if (field.status == 0) {
+                                    field.updateStatus(1);
+                                } else if (field.status == 1) {
+                                    field.updateStatus(-1);
+                                } else if (field.status == -1) {
+                                    field.updateStatus(2);
+                                } else if (field.status == 2) {
+                                    field.updateStatus(0);
+                                }
+                            },
+                            listeners: {
+                                statusChange: function () {}
+                            }
+                        },
+                        {
+                            xtype: 'step_item_v2',
+                            width: 100,
+                            height: 35,
+                            handler: function (field) {
+                                console.log(field);
+                                if (field.status == 0) {
+                                    field.updateStatus(1);
+                                } else if (field.status == 1) {
+                                    field.updateStatus(-1);
+                                } else if (field.status == -1) {
+                                    field.updateStatus(2);
+                                } else if (field.status == 2) {
+                                    field.updateStatus(0);
+                                }
+                            },
+                            listeners: {
+                                statusChange: function () {
+
+                                }
+                            }
+                        },
+                        {
+                            xtype: 'step_item_container',
+                            width: 100,
+                            height: 100,
+                            stepTitleConfig: {
+                                width: '100%',
+                                html: 'nantest'
+                            },
+                            stepItemV2Config: {},
+                            listeners: {
+                                statusChange: function () {
+                                    console.log('statusChange')
+                                },
+                                itemClick: function (stepItem) {
+                                    var container = this;
+                                    console.log(stepItem);
+                                    if (stepItem.status == 0) {
+                                        stepItem.updateStatus(1);
+                                        container.updateTitle('nantest')
+                                    } else if (stepItem.status == 1) {
+                                        stepItem.updateStatus(-1);
+                                        container.updateTitle('nantesssssssssssssssssssssssssssssst')
+                                    } else if (stepItem.status == -1) {
+                                        stepItem.updateStatus(0);
+                                        container.updateTitle('nantest')
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            xtype: 'step_item_container',
+                            width: 100,
+                            height: 100,
+                            stepTitleConfig: {
+                                width: '100%',
+                                html: 'nantesssssssssssssssssssssssssssssst'
+                            },
+                            stepItemV2Config: {
+                                status: 2,
+                            },
+                            listeners: {
+                                statusChange: function () {
+                                    console.log('statusChange')
+                                },
+                                itemClick: function (stepItem) {
+                                    var container = this;
+                                    console.log(stepItem);
+                                    if (stepItem.status == 0) {
+                                        stepItem.updateStatus(1);
+                                        container.updateTitle('nantest1')
+                                    } else if (stepItem.status == 1) {
+                                        stepItem.updateStatus(-1);
+                                        container.updateTitle('nantesssssssssssssssssssssssssssssst')
+                                    } else if (stepItem.status == -1) {
+                                        stepItem.updateStatus(0);
+                                        container.updateTitle('nantest3')
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            xtype: 'step_bar_v2',
+                            width: 500,
+                            height: 450,
+                            layout: 'vbox',
+                            direct: 'vbox',
+                            margin: '50 50',
+                            padding: '50 50',
+                            allowItemClick: true,
+                            allowClickChangeProcess: false,
+                            defaults: {
+                                width: 800,
+                                height: 100,
+                            },
+                            stepItemContainerArr: [
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        xtype: 'container',
+                                        layout: {
+                                            type: 'hbox',
+                                            align: 'top'
+                                        },
+                                        items: [
+                                            {
+                                                xtype: 'displayfield',
+                                                value: 'yyyyyyy-ttttt-tttxxxxxsssss',
+                                            },
+                                            {
+                                                xtype: 'button',
+                                                text: 'xxxxxxxxxx',
+                                                margin: '0 5',
+                                                ui: 'default-toolbar-small',
+                                                handler: function () {
+                                                }
+                                            }
+                                        ],
+                                    },
+                                    stepItemV2Config: {
+                                        listeners: {
+                                            beforeItemClick: function () {
+                                                console.log('xxxxxxxxxxxxxxxx');
+                                                return true;
+                                            },
+                                        }
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                }
+                            ],
+                        },
+                        {
+                            xtype: 'splitbar',
+                            width: '100%',
+                            title: '点击允许切换进度'
+                        },
+                        {
+                            xtype: 'step_bar_v2',
+                            width: 800,
+                            height: 60,
+                            layout: 'hbox',
+                            margin: '10 25',
+                            padding: '0 0',
+                            allowItemClick: true,
+                            allowClickChangeProcess: true,
+                            defaults: {
+                                flex: 1,
+                                width: 250,
+                                height: 100,
+                            },
+                            stepItemContainerArr: [
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantest'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '默认'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '进行中'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 2,
+                                    },
+                                    listeners: {
+                                        statusChange: function () {
+                                            console.log('statusChange')
+                                        },
+                                        itemClick: function (stepItem) {
+                                            var container = this;
+                                            console.log(stepItem);
+                                            if (stepItem.status == 0) {
+                                                stepItem.updateStatus(1);
+                                                container.updateTitle('成功成功成功成功成功成功成功');
+                                            } else if (stepItem.status == 1) {
+                                                stepItem.updateStatus(-1);
+                                                container.updateTitle('失败失败失败失败失败失败失败失败失败');
+                                            } else if (stepItem.status == -1) {
+                                                stepItem.updateStatus(2);
+                                                container.updateTitle('激活激活激活激活激活激活激活激活');
+                                            } else if (stepItem.status == 2) {
+                                                stepItem.updateStatus(0);
+                                                container.updateTitle('默认默认默认默认默认默认默认默认');
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '失败'
+                                    },
+                                    stepItemV2Config: {
+                                        status: -1,
+                                    },
+                                    listeners: {
+                                        statusChange: function () {
+                                            console.log('statusChange')
+                                        },
+                                        itemClick: function (stepItem) {
+                                            var container = this;
+                                            console.log(stepItem);
+                                            if (stepItem.status == 0) {
+                                                stepItem.updateStatus(1);
+                                                container.updateTitle('nantest1')
+                                            } else if (stepItem.status == 1) {
+                                                stepItem.updateStatus(-1);
+                                                container.updateTitle('nantesssssssssssssssssssssssssssssst')
+                                            } else if (stepItem.status == -1) {
+                                                stepItem.updateStatus(0);
+                                                container.updateTitle('nantest3')
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    width: 100,
+                                    height: 60,
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '成功'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 1,
+                                    },
+                                    listeners: {
+                                        statusChange: function () {
+                                            console.log('statusChange')
+                                        },
+                                        itemClick: function (stepItem) {
+                                            var container = this;
+                                            console.log(stepItem);
+                                            if (stepItem.status == 0) {
+                                                stepItem.updateStatus(1);
+                                                container.updateTitle('nantest1')
+                                            } else if (stepItem.status == 1) {
+                                                stepItem.updateStatus(-1);
+                                                container.updateTitle('nantesssssssssssssssssssssssssssssst')
+                                            } else if (stepItem.status == -1) {
+                                                stepItem.updateStatus(0);
+                                                container.updateTitle('nantest3')
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            xtype: 'splitbar',
+                            width: '100%',
+                            title: '不允许点击切换进度'
+                        },
+                        {
+                            xtype: 'step_bar_v2',
+                            width: 1200,
+                            height: 60,
+                            layout: 'hbox',
+                            allowItemClick: true,
+                            allowClickChangeProcess: false,
+                            stepItemContainerArr: [
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '默认'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '进行中'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 2,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '失败'
+                                    },
+                                    stepItemV2Config: {
+                                        status: -1,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    width: 100,
+                                    height: 60,
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '成功'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 1,
+                                    },
+                                }
+                            ],
+                            /*  listeners: {
+                                  afterrender: function () {
+                                      var me = this;
+                                      me.setProcess(3, 2);
+                                  }
+                              }*/
+                        },
+                        {
+                            xtype: 'splitbar',
+                            width: '100%',
+                            items: [
+                                {
+                                    xtype: 'displayfield',
+                                    value: '允许切换进度，但不能通过点击来实现'
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: '下一步',
+                                    handler: function (btn) {
+                                        var toolbar = btn.ownerCt;
+                                        var stepBar = toolbar.ownerCt.getComponent('xxxxxxxxxx');
+                                        var index = stepBar.process;
+                                        stepBar.setProcess(index + 1, 1, null);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: '上一步',
+                                    handler: function (btn) {
+                                        var toolbar = btn.ownerCt;
+                                        var stepBar = toolbar.ownerCt.getComponent('xxxxxxxxxx');
+                                        var index = stepBar.process;
+                                        stepBar.setProcess(index - 1, 1, null);
+                                    }
+                                }
+                            ]
+
+                        },
+                        {
+                            xtype: 'step_bar_v2',
+                            width: 800,
+                            height: 60,
+                            layout: 'hbox',
+                            itemId: 'xxxxxxxxxx',
+                            allowItemClick: true,
+                            allowClickChangeProcess: false,
+                            stepItemContainerArr: [
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '默认'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '进行中'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 2,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '失败'
+                                    },
+                                    stepItemV2Config: {
+                                        status: -1,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    width: 100,
+                                    height: 60,
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '成功'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 1,
+                                    },
+                                }
+                            ],
+                            listeners: {
+                                afterrender: function () {
+                                    var me = this;
+                                    me.setProcess(3, 1);
+                                }
+                            }
+                        },
+
+                        {
+                            xtype: 'splitbar',
+                            width: '100%',
+                            items: [
+                                {
+                                    xtype: 'displayfield',
+                                    value: '不允许点击切换进度，也不允许点击'
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: '下一步',
+                                    handler: function (btn) {
+                                        var toolbar = btn.ownerCt;
+                                        var stepBar = toolbar.ownerCt.getComponent('yyyyyyyyyy');
+                                        var index = stepBar.process;
+                                        stepBar.setProcess(index + 1, 1, null);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: '上一步',
+                                    handler: function (btn) {
+                                        var toolbar = btn.ownerCt;
+                                        var stepBar = toolbar.ownerCt.getComponent('yyyyyyyyyy');
+                                        var index = stepBar.process;
+                                        stepBar.setProcess(index - 1, 1, null);
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            xtype: 'step_bar_v2',
+                            width: 800,
+                            height: 60,
+                            layout: 'hbox',
+                            itemId: 'yyyyyyyyyy',
+                            allowItemClick: false,
+                            allowClickChangeProcess: false,
+                            stepItemContainerArr: [
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: 'nantesssssssssssssssssssssssssssssst'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '默认'
+                                    },
+                                    stepItemV2Config: {},
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '进行中'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 2,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '失败'
+                                    },
+                                    stepItemV2Config: {
+                                        status: -1,
+                                    },
+                                },
+                                {
+                                    xtype: 'step_item_container',
+                                    width: 100,
+                                    height: 60,
+                                    stepTitleConfig: {
+                                        width: '100%',
+                                        html: '成功'
+                                    },
+                                    stepItemV2Config: {
+                                        status: 1,
+                                    },
+                                }
+                            ],
+                            listeners: {
+                                afterrender: function () {
+                                    var me = this;
+                                    me.setProcess(3, 1);
+                                }
+                            }
+                        },
+                        {
+                            xtype: 'step_panel_v2',
+                            height: 500,
+                            width: 800,
+                            margin: '50 50',
+                            stepBarCfg: {
+                                height: 80,
+                                margin: '10 0 0 0',
+                                allowItemClick: false,
+                                allowClickChangeProcess: false,
+                                stepItemContainerArr: [
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '配置CMSPage'
+                                        },
+                                        stepItemV2Config: {
+                                            status: 0,
+                                        },
+                                    },
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '配置产品发布配置'
+                                        },
+                                        stepItemV2Config: {},
+                                    },
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '配置发布参数'
+                                        },
+                                        stepItemV2Config: {},
+                                    },
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '确认发布配置信息'
+                                        },
+                                        stepItemV2Config: {},
+                                    },
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '查看发布进度'
+                                        },
+                                        stepItemV2Config: {},
+                                    },
+                                    {
+                                        xtype: 'step_item_container',
+                                        stepTitleConfig: {
+                                            width: '100%',
+                                            html: '发布完成'
+                                        },
+                                        stepItemV2Config: {},
+
+                                    },
+                                ],
+                                listeners: {
+                                    itemClick: function (stepItem) {
+                                        var stepBar = this;
+                                        var stepPanel = stepBar.ownerCt.ownerCt;
+                                        if (stepItem.index > stepBar.process) {
+                                            //往后面点击->
+                                            var isValid = true;
+                                            stepPanel.items.items.map(function (item, index) {
+                                                if (index < stepItem.index && isValid == true) {
+                                                    isValid = item.isValid ? item.isValid() : true;
+                                                    if (isValid == false) {
+                                                        stepPanel.setProcess(index, 2);
+                                                    }
+                                                }
+                                            });
+                                            if (isValid == true) {
+                                                stepPanel.setProcess(stepItem.index, 2);
+                                            }
+                                        } else {
+                                            //往前面点击<-
+                                            stepPanel.setProcess(stepItem.index, 2);
+                                        }
+                                    }
+                                }
+                            },
+                            items: [
+                                {
+                                    xtype: 'errorstrickform',
+                                    itemId: 'form1',
+                                    defaults: {
+                                        allowBlank: false,
+                                        margin: '5 25',
+                                        width: 350
+                                    },
+                                    items: [
+                                        {
+                                            xtype: "textfield",
+                                            name: 'CMSPageName',
+                                            itemId: 'CMSPageName',
+                                            fieldLabel: i18n.getKey('CMSPage名称')
+                                        },
+                                        {
+                                            xtype: "textarea",
+                                            name: 'description',
+                                            itemId: 'description',
+                                            fieldLabel: i18n.getKey('描述')
+                                        },
+                                        {
+                                            xtype: 'combo',
+                                            fieldLabel: i18n.getKey('适用页面'),
+                                            editable: false,
+                                            name: 'enableType',
+                                            itemId: 'enableType',
+                                            displayField: 'display',
+                                            valueField: 'value',
+                                            store: {
+                                                xtype: 'store',
+                                                fields: [{
+                                                    name: 'value',
+                                                    type: 'string'
+                                                }, {
+                                                    name: 'display',
+                                                    type: 'string'
+                                                }],
+                                                data: [
+                                                    {
+                                                        value: 1,
+                                                        display: i18n.getKey('产品页')
+                                                    },
+                                                    {
+                                                        value: 2,
+                                                        display: i18n.getKey('分类页')
+                                                    },
+                                                    {
+                                                        value: 3,
+                                                        display: i18n.getKey('普通页')
+                                                    }
+                                                ],
+                                            },
+                                        },
+                                        {
+                                            xtype: "checkbox",
+                                            itemId: 'isRelease',
+                                            name: 'isRelease',
+                                            fieldLabel: i18n.getKey('是否正式')
+                                        },
+                                    ],
+                                },
+                                {
+                                    xtype: 'errorstrickform',
+                                    itemId: 'form2',
+                                    defaults: {
+                                        allowBlank: false,
+                                        margin: '5 25',
+                                        width: 350
+                                    },
+                                    items: [
+                                        {
+                                            xtype: "textfield",
+                                            name: 'title',
+                                            itemId: 'title',
+                                            fieldLabel: i18n.getKey('发布页Title')
+                                        },
+                                        {
+                                            xtype: "textfield",
+                                            name: 'name',
+                                            itemId: 'name',
+                                            fieldLabel: i18n.getKey('发布页名称')
+                                        },
+                                        {
+                                            xtype: "textarea",
+                                            name: 'description',
+                                            itemId: 'description',
+                                            fieldLabel: i18n.getKey('描述')
+                                        },
+                                    ],
+                                    listeners: {
+                                        activate: function (args, lastPanel) {
+
+                                            var me = this;
+                                        }
+                                    }
+                                },
+                                {
+                                    xtype: 'errorstrickform',
+                                    itemId: 'form3',
+                                    defaults: {
+                                        allowBlank: false,
+                                        margin: '5 25',
+                                        width: 350
+                                    },
+                                    items: [
+                                        {
+                                            xtype: 'combo',
+                                            fieldLabel: i18n.getKey('目标环境'),
+                                            editable: false,
+                                            name: 'targetEvn',
+                                            itemId: 'targetEvn',
+                                            displayField: 'display',
+                                            valueField: 'value',
+                                            store: {
+                                                xtype: 'store',
+                                                fields: [{
+                                                    name: 'value',
+                                                    type: 'string'
+                                                }, {
+                                                    name: 'display',
+                                                    type: 'string'
+                                                }],
+                                                data: [
+                                                    {
+                                                        value: 1,
+                                                        display: i18n.getKey('产品页')
+                                                    },
+                                                    {
+                                                        value: 2,
+                                                        display: i18n.getKey('分类页')
+                                                    },
+                                                    {
+                                                        value: 3,
+                                                        display: i18n.getKey('普通页')
+                                                    }
+                                                ],
+                                            },
+                                        },
+                                        {
+                                            xtype: "textfield",
+                                            name: 'jobName',
+                                            itemId: 'jobName',
+                                            fieldLabel: i18n.getKey('jobName')
+                                        }, {
+                                            xtype: "textfield",
+                                            name: 'targetDir',
+                                            itemId: 'targetDir',
+                                            fieldLabel: i18n.getKey('targetDir')
+                                        }, {
+                                            xtype: "textfield",
+                                            name: 'sourceDir',
+                                            itemId: 'sourceDir',
+                                            fieldLabel: i18n.getKey('sourceDir')
+                                        }
+                                    ],
+                                },
+                                {
+                                    xtype: 'errorstrickform',
+                                    layout: 'fit',
+                                    items: [
+                                        {
+                                            xtype: 'jsontreepanel'
+                                        }
+                                    ],
+                                    itemId: 'form4',
+                                    listeners: {
+                                        activate: function (args, lastPanel) {
+
+                                            var me = this;
+                                            var form1 = me.ownerCt.getComponent('form1');
+                                            var form2 = me.ownerCt.getComponent('form2');
+                                            var form3 = me.ownerCt.getComponent('form3');
+                                            var data = {
+                                                form1: form1.getValue(),
+                                                form2: form2.getValue(),
+                                                form3: form3.getValue(),
+                                            };
+                                            me.items.items[0].setValue(data);
+                                            me.items.items[0].expandAll();
+                                        }
+                                    }
+                                },
+                                {
+                                    xtype: 'grid',
+                                    title: 'Simpsons',
+                                    store: Ext.create('Ext.data.Store', {
+                                        storeId: 'simpsonsStore',
+                                        fields: ['name', 'email', 'phone'],
+                                        data: {
+                                            'items': [
+                                                {
+                                                    'name': 'Lisa',
+                                                    "email": "lisa@simpsons.com",
+                                                    "phone": "555-111-1224"
+                                                },
+                                                {
+                                                    'name': 'Bart',
+                                                    "email": "bart@simpsons.com",
+                                                    "phone": "555-222-1234"
+                                                },
+                                                {
+                                                    'name': 'Homer',
+                                                    "email": "home@simpsons.com",
+                                                    "phone": "555-222-1244"
+                                                },
+                                                {
+                                                    'name': 'Marge',
+                                                    "email": "marge@simpsons.com",
+                                                    "phone": "555-222-1254"
+                                                }
+                                            ]
+                                        },
+                                        proxy: {
+                                            type: 'memory',
+                                            reader: {
+                                                type: 'json',
+                                                root: 'items'
+                                            }
+                                        }
+                                    }),
+                                    columns: [
+                                        {header: 'Name', dataIndex: 'name'},
+                                        {header: 'Email', dataIndex: 'email', flex: 1},
+                                        {header: 'Phone', dataIndex: 'phone'}
+                                    ],
+                                    height: 200,
+                                    width: 400,
+                                },
+                                {
+                                    xtype: 'step_panel_v2',
+                                    stepDock: 'left',//导航栏的位置
+                                    stepBarCfg: {
+                                        width: 65,
+                                        height: 350,
+                                        layout: 'vbox',
+                                        allowItemClick: true,
+                                        allowClickChangeProcess: true,
+                                        margin: '10 0 10 15',
+                                        stepItemContainerArr: [
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+                                            },
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+                                            },
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+                                            },
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+                                            },
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+
+                                            },
+                                            {
+                                                xtype: 'step_item_container',
+                                                stepTitleConfig: {},
+                                                stepItemV2Config: {},
+                                            }
+                                        ],
+                                    },
+                                    autoScroll: true,
+                                    items: [
+                                        {
+                                            xtype: 'textfield',
+                                            fieldLabel: 'Last Name',
+                                            name: 'last',
+                                            allowBlank: false
+                                        },
+                                        {
+                                            xtype: 'panel',
+                                            layout: {
+                                                type: 'vbox',
+                                            },
+                                            width: 100,
+                                            height: 800,
+                                            defaults: {
+                                                flex: 1,
+                                                xtype: 'container',
+                                                margin: 5,
+                                                width: '100%',
+                                                style: {
+                                                    backgroundColor: 'green'
+                                                }
+                                            },
+                                            items: [
+                                                {
+                                                    stepName: "步骤1",
+                                                    status: -1
+                                                },
+                                                {
+                                                    stepName: "步骤2",
+                                                    status: -1,
+                                                    handler: function () {
+                                                    }
+                                                },
+                                                {
+                                                    stepName: "步骤3",
+                                                    status: -1
+                                                },
+                                                {
+                                                    stepName: "步骤4",
+                                                    status: -1
+                                                },
+                                                {
+                                                    stepName: "步骤5",
+                                                    status: -1
+                                                },
+                                                {
+                                                    stepName: "步骤6",
+                                                    status: -1
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    bbar: {
+                                        hidden: true,
+                                    }
+                                },
+                            ],
+                            setValue: function () {
+                                var data = {
+                                    "form1": {
+                                        "CMSPageName": "123",
+                                        "description": "123",
+                                        "enableType": "2",
+                                        "isRelease": false
+                                    },
+                                    "form2": {
+                                        "title": "123",
+                                        "name": "123",
+                                        "description": "123"
+                                    },
+                                    "form3": {
+                                        "targetEvn": "2",
+                                        "jobName": "1",
+                                        "targetDir": "231",
+                                        "sourceDir": "23"
+                                    }
+                                };
+                                var me = this;
+                                me.items.items.map(function (item) {
+                                    if (data[item.itemId]) {
+                                        item.setValue(data[item.itemId]);
+                                    }
+                                });
+                            },
+                            listeners: {
+                                afterrender: function () {
+                                    this.setValue();
+                                }
+                            }
+                        },
+                    ]
+
+                }
+            ]
+        });
+    })
+</script>
+</html>
+
+
+
+
+
+
+

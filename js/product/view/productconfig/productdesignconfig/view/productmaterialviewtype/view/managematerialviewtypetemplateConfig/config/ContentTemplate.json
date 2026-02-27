@@ -1,0 +1,84 @@
+{
+  "context": {
+    "pcsContext": {
+      "7718083": 7718084
+    },
+    "attributeValueContext": {
+      "7718083": 7718084
+    },
+    "propertyModelContext": {
+      "_id": "10924860",
+      "clazz": "com.qpp.cgp.domain.attributecalculate.PropertyModel",
+      "modifiedDate": 1598487945646,
+      "modifiedBy": "798",
+      "productConfigId": "7718864",
+      "configurableProductId": "7718864",
+      "profileModels": [
+        {
+          "profile": {
+            "_id": "7962426",
+            "clazz": "com.qpp.cgp.domain.attributeconfig.AttributeProfile",
+            "multilingualKey": "com.qpp.cgp.domain.attributeconfig.AttributeProfile"
+          },
+          "isActive": true,
+          "attributeList": [
+            {
+              "profileId": "7962426",
+              "groupName": "Easy",
+              "groupId": "7962425",
+              "skuAttributeId": 7718875,
+              "displayName": "WoodenSize",
+              "required": false,
+              "hidden": false,
+              "enable": true,
+              "valueType": "String",
+              "selectType": "SINGLE",
+              "attrOptions": [
+                {
+                  "id": 7718084,
+                  "name": "16mm Dice",
+                  "displayValue": "16mm Dice",
+                  "value": "16mm Dice",
+                  "hidden": false,
+                  "isSelected": true,
+                  "sortOrder": 0,
+                  "enable": true
+                },
+                {
+                  "id": 7718085,
+                  "name": "25mm Dice",
+                  "displayValue": "25mm Dice",
+                  "value": "25mm Dice",
+                  "hidden": false,
+                  "isSelected": false,
+                  "sortOrder": 0,
+                  "enable": true
+                },
+                {
+                  "id": 7718086,
+                  "name": "20mm Dice",
+                  "displayValue": "20mm Dice",
+                  "value": "20mm Dice",
+                  "hidden": false,
+                  "isSelected": false,
+                  "sortOrder": 0,
+                  "enable": true
+                }
+              ],
+              "isLegal": true,
+              "value": [
+                7718084
+              ],
+              "isDirty": true,
+              "isSku": true,
+              "sortOrder": 0,
+              "readOnly": false
+            }
+          ]
+        }
+      ],
+      "isLegal": true,
+      "multilingualKey": "com.qpp.cgp.domain.attributecalculate.PropertyModel"
+    }
+  }
+}

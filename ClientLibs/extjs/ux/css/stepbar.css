@@ -1,0 +1,351 @@
+.steps {
+    display: flex;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.steps-horizontal {
+    white-space: nowrap;
+}
+
+.steps-vertical {
+    display: inline-block;
+    flex-direction: column; /*排列方向*/
+    height: 100%;
+}
+
+.steps-center {
+    text-align: center;
+}
+
+.across-line {
+    position: absolute;
+    height: 5px;
+    width: 50px;
+    background: #1D7DA7;
+    left: 50%;
+    top: 50%
+}
+
+.step {
+    position: relative;
+    flex-shrink: 1;
+}
+
+.steps-horizontal .step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.steps-horizontal.steps-center .step {
+    align-items: center;
+}
+
+.steps-vertical .step {
+    display: flex;
+}
+
+.step-line-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.steps-vertical .step-line-box {
+    flex-grow: 0;
+    width: auto;
+    margin-right: 10px;
+    margin-bottom: 0;
+}
+
+.step-line {
+    position: absolute;
+    height: 2px;
+    top: 16px;
+    left: 0;
+    right: 0;
+    border-color: inherit;
+    background-color: #c0c4cc;
+}
+
+.steps-vertical .step-line {
+    width: 2px;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    height: 100%;
+}
+
+.steps-center .step-line {
+    left: -50%;
+    right: 50%
+}
+
+.step-icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 35px;
+    height: 35px;
+    box-sizing: border-box;
+    background: #fff;
+    transition: .15s ease-out;
+    border-radius: 50%;
+    border: 2px solid;
+    border-color: inherit;
+}
+
+.step-icon-number {
+    display: inline-block;
+    user-select: none;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+}
+
+.step-icon-bullets {
+    display: inline-block;
+    user-select: none;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.step-icon-success {
+    width: 18px;
+    height: 18px;
+    background: url(./success.png) center;
+    background-size: cover;
+}
+
+.step-icon-failure {
+    width: 18px;
+    height: 18px;
+    background: url(./failure.png) center;
+    background-size: cover;
+}
+
+.step-icon-running {
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    margin: 3px 0 0 -6px;
+    background-size: cover;
+}
+
+.step-title {
+    font-size: inherit;
+    white-space: pre-line;
+    padding-right: 10%;
+    margin-bottom: 10px;
+}
+
+.step-running-class {
+    color: #157FCC;
+    border-color: #157FCC;
+}
+
+.steps-vertical .step-title {
+    text-align: right;
+    line-height: 24px;
+    padding: 0 0 8px 0;
+    margin: 0 10px 0 0;
+}
+
+.step-description {
+    white-space: pre-line;
+    padding-right: 10%;
+    line-height: 22px;
+    font-weight: 400;
+    margin: -5px 0 10px 0;
+}
+
+.steps-horizontal .step:last-child .step-title,
+.steps-horizontal .step:last-child .step-description {
+    padding-right: 0;
+}
+
+.steps-vertical .step-description {
+    line-height: 20px;
+    padding: 0 0 8px 0;
+    margin: 0 10px 0 0;
+}
+
+.steps-center .step-title,
+.steps-center .step-description {
+    padding-right: 0;
+}
+
+.steps .step:last-child .step-line {
+    display: none;
+}
+
+.step-default-class {
+    color: #999;
+    border-color: #999;
+}
+
+.step-finish-blur-class {
+    color: #409eff;
+    border-color: #409eff;
+}
+
+.step-finish-green-class {
+    color: green;
+    border-color: green;
+}
+
+.step-failure-class {
+    color: crimson;
+    border-color: crimson;
+}
+
+.step-finish-blur-line-bg {
+    background-color: #409eff;
+}
+
+.step-finish-green-line-bg {
+    background-color: green;
+}
+
+
+.stepContainer {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 80px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.stepitem {
+    position: relative;
+    flex-grow: 1;
+    text-align: center;
+    line-height: 30px;
+    font-size: 16px;
+    height: 30px;
+    float: left;
+    background: #BEBEBE;
+    color: #fff;
+    box-sizing: border-box;
+    order: 1;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex: 1;
+    width: 100%;
+    flex-basis: auto;
+}
+
+
+/* 为每个步骤末尾加灰色三角形和白色边框 */
+.stepitem::after {
+    content: "";
+    border: 2px solid #fff;
+    border-bottom: none;
+    border-left: none;
+    background-color: #BEBEBE;
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    display: block;
+    top: 4px;
+    right: -13px;
+    z-index: 10;
+    transform: rotate(45deg);
+}
+
+/*
+!* 取消最后一项所有的after伪类 *!
+.stepitem:last-child::after {
+    content: "";
+    border: none;
+    height: 0;
+    width: 0;
+    z-index: 11;
+}
+*/
+
+/* 当前步骤加绿色三角形和白色边框 */
+.active:after {
+    background-color: #157fcc;
+    content: "";
+    border: 2px solid #fff;
+    border-bottom: none;
+    border-left: none;
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    display: block;
+    top: 4px;
+    right: -13px;
+    z-index: 10;
+    transform: rotate(45deg);
+}
+
+/* 当前步骤中的样式修改 */
+.active {
+    background-color: #157fcc;
+}
+
+.steptitle {
+    width: 100%;
+    user-select: none;
+    font-weight: bold;
+}
+
+.step-item-over {
+    cursor: pointer;
+}
+
+.step-item-over::after {
+    content: "";
+    border: 2px solid #fff;
+    border-bottom: none;
+    border-left: none;
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    display: block;
+    top: 4px;
+    right: -13px;
+    z-index: 10;
+    transform: rotate(45deg);
+}
+
+.link-line-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.link-line {
+    position: absolute;
+    top: -8px;
+    border: 1px solid #444444;
+    border-top: none;
+    border-right: none;
+}
+
+.link-line-top {
+    top: -17px;
+}
+
+.link-line-bottom {
+    top: 17px;
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+}
+
+.line-box {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>operationLogEdit</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script>
+        Ext.onReady(function () {
+
+            var view = Ext.create('Ext.container.Viewport', {
+                layout: 'fit',
+                items: [
+                    {
+                        xtype: 'form',
+                        items: [
+                            {}
+                        ],
+                        tbar: [
+                            {
+                                xtype: 'button',
+                                text: 'xxxxxx',
+                                diyHandler: function () {
+                                    console.log('yyyyyyyyyyyyyyyyy');
+                                },
+                                handler: function (btn) {
+                                    JSSetLoading(true);
+                                    var task = new Ext.util.DelayedTask(function (btn) {
+                                        try {
+                                            btn.diyHandler(btn);
+                                        } catch (e) {
+                                            JSSetLoading(false);
+                                            throw  e;
+                                        }
+                                    }, btn, btn);
+                                    task.delay(500);
+                                }
+                            }
+                        ]
+                    }
+                ]
+            });
+        });
+    </script>
+</head>
+<body>
+
+</body>
+</html>

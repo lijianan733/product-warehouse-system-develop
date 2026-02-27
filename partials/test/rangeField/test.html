@@ -1,0 +1,1451 @@
+<!-- Created by nan on 2024/10/22 -->
+<!-- Created by nan on 2022/6/16 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="stepv2.css">
+    <script src="stepv2.js"></script>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../js/common/range/view/SimpleConstraintRangeForm.js"></script>
+    <script type="text/javascript" src="../../../js/common/range/view/SwitchConstraintRangeForm.js"></script>
+    <script type="text/javascript" src="../../../js/common/range/view/CompositeConstraintRangeForm.js"></script>
+    <script type="text/javascript" src="../../../js/common/range/view/MultiDiscreteValueConstraintForm.js"></script>
+    <script type="text/javascript"
+            src="../../../js/common/range/view/MultiContinueValueConstraintRangeForm.js"></script>
+    <script type="text/javascript"
+            src="../../../js/common/range/config/Config.js"></script>
+    <title>Title</title>
+</head>
+<style>
+    .x-componentview {
+        background: white;
+        margin: 3px;
+    }
+</style>
+<body>
+
+</body>
+<script>
+    Ext.onReady(function () {
+        var productContentData = JSBuildProductContentData(33248940, null);
+        var productContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            data: productContentData,
+            storeId: 'contentAttributeStore',
+        });
+        if (JSGetQueryString('type') == 'option') {
+            var skuAttribute = {
+                "id": 224734659,
+                "clazz": "com.qpp.cgp.domain.product.ConfigurableProductSkuAttribute",
+                "createdDate": 1724901439377,
+                "createdBy": "140800",
+                "modifiedDate": 1726038961823,
+                "modifiedBy": "140800",
+                "displayName": "Dimension144",
+                "sortOrder": 162,
+                "attribute": {
+                    "id": 120449116,
+                    "clazz": "com.qpp.cgp.domain.attribute.Attribute",
+                    "createdDate": 1723190822606,
+                    "createdBy": "140800",
+                    "modifiedDate": 1723190822608,
+                    "name": "Dimension144",
+                    "required": true,
+                    "inputType": "DropList",
+                    "validationExp": "",
+                    "options": [
+                        {
+                            "id": 120449117,
+                            "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                            "createdDate": 1723190822611,
+                            "createdBy": "140800",
+                            "modifiedDate": 1723190822613,
+                            "name": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                            "sortOrder": 0,
+                            "imageUrl": "",
+                            "value": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                            "code": "",
+                            "displayValue": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                            "attributeId": 120449116
+                        },
+                        {
+                            "id": 120449118,
+                            "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                            "createdDate": 1723190822617,
+                            "createdBy": "140800",
+                            "modifiedDate": 1723190822618,
+                            "name": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                            "sortOrder": 0,
+                            "imageUrl": "",
+                            "value": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                            "code": "",
+                            "displayValue": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                            "attributeId": 120449116
+                        },
+                        {
+                            "id": 120449119,
+                            "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                            "createdDate": 1723190822623,
+                            "createdBy": "140800",
+                            "modifiedDate": 1723190822625,
+                            "name": "Dynamic Size",
+                            "sortOrder": 0,
+                            "imageUrl": "",
+                            "value": "Dynamic Size",
+                            "code": "",
+                            "displayValue": "Dynamic Size",
+                            "attributeId": 120449116
+                        },
+                        /*  {
+                              "id": 120449120,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822630,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822631,
+                              "name": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                              "code": "",
+                              "displayValue": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449121,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822635,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822636,
+                              "name": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                              "code": "",
+                              "displayValue": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449122,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822639,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822641,
+                              "name": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                              "code": "",
+                              "displayValue": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449123,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822646,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822647,
+                              "name": "3.6\" x 3.8\" x 2.6\" (91x 97x 66mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "3.6\" x 3.8\" x 2.6\" (92x 97x 66mm)",
+                              "code": "",
+                              "displayValue": "3.6\" x 3.8\" x 2.6\" (92x 97x 66mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449124,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822654,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822657,
+                              "name": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                              "code": "",
+                              "displayValue": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449125,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822665,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822667,
+                              "name": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                              "code": "",
+                              "displayValue": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449126,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822674,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822676,
+                              "name": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                              "code": "",
+                              "displayValue": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449127,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822681,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822683,
+                              "name": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                              "code": "",
+                              "displayValue": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449128,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822688,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822690,
+                              "name": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                              "code": "",
+                              "displayValue": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449129,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822694,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822697,
+                              "name": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                              "code": "",
+                              "displayValue": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449130,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822702,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822704,
+                              "name": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                              "code": "",
+                              "displayValue": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449131,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822709,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822712,
+                              "name": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                              "code": "",
+                              "displayValue": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449132,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822718,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822724,
+                              "name": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                              "code": "",
+                              "displayValue": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449133,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822728,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822731,
+                              "name": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                              "code": "",
+                              "displayValue": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449134,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822736,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822739,
+                              "name": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                              "code": "",
+                              "displayValue": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449135,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822742,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822745,
+                              "name": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                              "code": "",
+                              "displayValue": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449136,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822749,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822752,
+                              "name": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                              "code": "",
+                              "displayValue": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449137,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822756,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822757,
+                              "name": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                              "code": "",
+                              "displayValue": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449138,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822765,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822768,
+                              "name": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                              "code": "",
+                              "displayValue": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449139,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822772,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822774,
+                              "name": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                              "code": "",
+                              "displayValue": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                              "attributeId": 120449116
+                          },
+                          {
+                              "id": 120449140,
+                              "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                              "createdDate": 1723190822777,
+                              "createdBy": "140800",
+                              "modifiedDate": 1723190822779,
+                              "name": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                              "sortOrder": 0,
+                              "imageUrl": "",
+                              "value": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                              "code": "",
+                              "displayValue": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                              "attributeId": 120449116
+                          }
+                      */],
+                    "code": "Dimension144",
+                    "showInFrontend": false,
+                    "sortOrder": 0,
+                    "valueType": "String",
+                    "selectType": "SINGLE"
+                },
+                "attributeId": 120449116,
+                "productId": 33248940,
+                "required": true,
+                "hidden": false,
+                "enable": true,
+                "isSku": true,
+                "code": "Dimension144",
+                "readOnly": false,
+                "versionedAttribute": {
+                    "_id": 53900447,
+                    "clazz": "com.qpp.cgp.domain.product.attribute.VersionedProductAttribute",
+                    "modifiedDate": 1726038961823,
+                    "bomCompatibilityIds": [],
+                    "version": 0
+                },
+                "attributeOptions": [
+                    {
+                        "id": 120449117,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822611,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822613,
+                        "name": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                        "code": "",
+                        "displayValue": "5.5\" x 4\" x 1.4\" (140 x 102 x 35mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449118,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822617,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822618,
+                        "name": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                        "code": "",
+                        "displayValue": "12.4\" x 8.8\" x 3\" (315 x 225 x 76mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449119,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822623,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822625,
+                        "name": "Dynamic Size",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "Dynamic Size",
+                        "code": "",
+                        "displayValue": "Dynamic Size",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449120,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822630,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822631,
+                        "name": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                        "code": "",
+                        "displayValue": "10.5\" x 5.5\" x 2\" (266.7x 139.7x 50.8mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449121,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822635,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822636,
+                        "name": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                        "code": "",
+                        "displayValue": "5.2\" x 3.8\" x 2.6\" (132x 97x 66mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449122,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822639,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822641,
+                        "name": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                        "code": "",
+                        "displayValue": "10.5\" x 10.5\" x 2\" (267x 267x 51mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449123,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822646,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822647,
+                        "name": "3.6\" x 3.8\" x 2.6\" (91x 97x 66mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "3.6\" x 3.8\" x 2.6\" (92x 97x 66mm)",
+                        "code": "",
+                        "displayValue": "3.6\" x 3.8\" x 2.6\" (92x 97x 66mm)",
+                        "attributeId": 120449116
+                    },
+                    {
+                        "id": 120449124,
+                        "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                        "createdDate": 1723190822654,
+                        "createdBy": "140800",
+                        "modifiedDate": 1723190822657,
+                        "name": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                        "sortOrder": 0,
+                        "imageUrl": "",
+                        "value": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                        "code": "",
+                        "displayValue": "18.5\" x 9.5\" x 2\" (469.9x 241.3x 50.8mm)",
+                        "attributeId": 120449116
+                    },
+                    /*   {
+                         "id": 120449125,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822665,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822667,
+                         "name": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                         "code": "",
+                         "displayValue": "10.5\" x 5.5\" x 3\" (266.7x 139.7x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449126,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822674,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822676,
+                         "name": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                         "code": "",
+                         "displayValue": "18.5\" x 9.5\" x 3\" (469.9x 241.3x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449127,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822681,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822683,
+                         "name": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                         "code": "",
+                         "displayValue": "8.5\" x 3.8\" x 2.6\" (216x 96x 66mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449128,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822688,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822690,
+                         "name": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                         "code": "",
+                         "displayValue": "12.5\" x 10.5\" x 2\" (317.5x 266.7x 50.8mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449129,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822694,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822697,
+                         "name": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                         "code": "",
+                         "displayValue": "11.6\" x 11.6\" x 3.1\" (295 x 295 x 79mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449130,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822702,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822704,
+                         "name": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                         "code": "",
+                         "displayValue": "12.5\" x 10.5\" x 3\" (317.5x 266.7x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449131,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822709,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822712,
+                         "name": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                         "code": "",
+                         "displayValue": "12.5\" x 12.5\" x 2\" (317.5x 317.5x 50.8mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449132,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822718,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822724,
+                         "name": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                         "code": "",
+                         "displayValue": "5.5\" x 5.5\" x 2\" (139.7x 139.7x 50.8mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449133,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822728,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822731,
+                         "name": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                         "code": "",
+                         "displayValue": "9.5\" x 9.5\" x 2\" (241.3x 241.3x 50.8mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449134,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822736,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822739,
+                         "name": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                         "code": "",
+                         "displayValue": "5.5\" x 5.5\" x 3\" (139.7x 139.7x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449135,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822742,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822745,
+                         "name": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                         "code": "",
+                         "displayValue": "12.5\" x 12.5\" x 3\" (317.5x 317.5x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449136,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822749,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822752,
+                         "name": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                         "code": "",
+                         "displayValue": "9.5\" x 9.5\" x 3\" (241.3x 241.3x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449137,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822756,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822757,
+                         "name": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                         "code": "",
+                         "displayValue": "4.8\" x 3.7\" x 0.7\" (122 x 95 x 18mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449138,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822765,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822768,
+                         "name": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                         "code": "",
+                         "displayValue": "15\" x 10\" x 2\" (381x 254x 50.8mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449139,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822772,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822774,
+                         "name": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                         "code": "",
+                         "displayValue": "10.5\" x 10.5\" x 3\" (267x 267x 76.2mm)",
+                         "attributeId": 120449116
+                     },
+                     {
+                         "id": 120449140,
+                         "clazz": "com.qpp.cgp.domain.attribute.AttributeOption",
+                         "createdDate": 1723190822777,
+                         "createdBy": "140800",
+                         "modifiedDate": 1723190822779,
+                         "name": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                         "sortOrder": 0,
+                         "imageUrl": "",
+                         "value": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                         "code": "",
+                         "displayValue": "15\" x 10\" x 3\" (381x 254x 76.2mm)",
+                         "attributeId": 120449116
+                     }
+                 */],
+                "sku": true
+            };
+        } else {
+            var skuAttribute = {
+                "id": 226073661,
+                "clazz": "com.qpp.cgp.domain.product.ConfigurableProductSkuAttribute",
+                "createdDate": 1727084617687,
+                "createdBy": "140800",
+                "modifiedDate": 1727084617688,
+                "modifiedBy": "140800",
+                "displayName": "Size of deck",
+                "sortOrder": 135,
+                "attribute": {
+                    "id": 48157549,
+                    "clazz": "com.qpp.cgp.domain.attribute.Attribute",
+                    "createdDate": 1690448740260,
+                    "createdBy": "598181",
+                    "modifiedDate": 1698297799755,
+                    "name": "Size of deck",
+                    "required": false,
+                    "inputType": "TextField",
+                    "validationExp": "",
+                    "options": [],
+                    "code": "tuck_box_size_of_deck",
+                    "showInFrontend": false,
+                    "sortOrder": 0,
+                    "valueType": "Number",
+                    "selectType": "NON"
+                },
+                "attributeId": 48157549,
+                "productId": 33248940,
+                "required": true,
+                "hidden": false,
+                "enable": true,
+                "isSku": false,
+                "code": "tuck_box_size_of_deck",
+                "readOnly": false,
+                "versionedAttribute": {
+                    "_id": 53900447,
+                    "clazz": "com.qpp.cgp.domain.product.attribute.VersionedProductAttribute",
+                    "modifiedDate": 1727084617688,
+                    "bomCompatibilityIds": [],
+                    "version": 0
+                },
+                "sku": false
+            };
+        }
+
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'tabpanel',
+                    autoScroll: true,
+                    itemId: 'rangeOutTab',
+                    defaults: {},
+                    items: [
+                        {
+                            xtype: 'multi_discrete_value_constraint_form',
+                            title: 'multi_discrete_value_constraint_form',
+                            contentAttributeStore: productContentStore,
+                            skuAttribute: skuAttribute,
+                            tbar: [
+                                {
+                                    xtype: 'button',
+                                    text: 'set',
+                                    handler: function (data) {
+                                        var form = this.up('form');
+                                        form.setValue({
+                                            "clazz": "CompositeConstraintRange",
+                                            "isInclude": true,
+                                            "isBreak": false,
+                                            "predicate": null,
+                                            "ranges": [
+                                                {
+                                                    "clazz": "SimpleConstraintRange",
+                                                    "isInclude": false,
+                                                    "predicate": null,
+                                                    "type": "single",
+                                                    "description": "123213",
+                                                    "range": {
+                                                        "clazz": "SimpleContinusRange",
+                                                        "parent": null,
+                                                        "isInclude": null,
+                                                        "type": "fitValue",
+                                                        "max": 123213,
+                                                        "rightOpen": true
+                                                    }
+                                                }
+                                            ]
+                                        });
+                                        console.log(data);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: 'get',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerCt;
+                                        if (form.isValid()) {
+                                            var data = form.getValue();
+                                            console.log(data);
+                                            window.rawData = data;
+                                        }
+                                    }
+                                },
+
+                            ]
+                        },
+                        {
+                            xtype: 'multi_continue_value_constraint_range_form',
+                            title: 'multi_continue_value_constraint_range_form',
+                            contentAttributeStore: productContentStore,
+                            skuAttribute: skuAttribute,
+                            tbar: [
+                                {
+                                    xtype: 'button',
+                                    text: 'set',
+                                    handler: function (data) {
+                                        var form = this.up('form');
+                                        form.setValue({
+                                            "clazz": "MultiContinousConstraintRange",
+                                            "isInclude": false,
+                                            "predicate": null,
+                                            "description": "12321",
+                                            "type": "function",
+                                            "function": {
+                                                "clazz": "OperatorNode",
+                                                "type": "&&",
+                                                "id": "root",
+                                                "text": "Root",
+                                                "allowDrag": false,
+                                                "children": [
+                                                    {
+                                                        "clazz": "ExpressionNode",
+                                                        "function": "attrs['width']+attrs['length']+attrs['height']",
+                                                        "range": {
+                                                            "clazz": "SimpleConstraintRange",
+                                                            "isInclude": true,
+                                                            "predicate": null,
+                                                            "description": "attrs['width']+attrs['length']+attrs['height']<1000",
+                                                            "type": "single",
+                                                            "range": {
+                                                                "clazz": "SimpleContinusRange",
+                                                                "parent": null,
+                                                                "isInclude": null,
+                                                                "type": "fitValue",
+                                                                "max": 1000,
+                                                                "rightOpen": true
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "clazz": "OperatorNode",
+                                                        "type": "&&",
+                                                        "range": {},
+                                                        "children": [
+                                                            {
+                                                                "clazz": "ExpressionNode",
+                                                                "function": "attrs['width']",
+                                                                "range": {
+                                                                    "clazz": "SimpleConstraintRange",
+                                                                    "isInclude": true,
+                                                                    "predicate": null,
+                                                                    "description": "attrs['width']<500",
+                                                                    "type": "single",
+                                                                    "range": {
+                                                                        "clazz": "SimpleContinusRange",
+                                                                        "parent": null,
+                                                                        "isInclude": null,
+                                                                        "type": "fitValue",
+                                                                        "max": 500,
+                                                                        "rightOpen": true
+                                                                    }
+                                                                }
+                                                            },
+                                                            {
+                                                                "clazz": "ExpressionNode",
+                                                                "function": "attrs['length']",
+                                                                "range": {
+                                                                    "clazz": "SimpleConstraintRange",
+                                                                    "isInclude": true,
+                                                                    "predicate": null,
+                                                                    "description": "attrs['length']<500",
+                                                                    "type": "single",
+                                                                    "range": {
+                                                                        "clazz": "SimpleContinusRange",
+                                                                        "parent": null,
+                                                                        "isInclude": null,
+                                                                        "type": "fitValue",
+                                                                        "max": 500,
+                                                                        "rightOpen": true
+                                                                    }
+                                                                }
+                                                            },
+                                                            {
+                                                                "clazz": "ExpressionNode",
+                                                                "function": "attrs['height']",
+                                                                "range": {
+                                                                    "clazz": "SimpleConstraintRange",
+                                                                    "isInclude": true,
+                                                                    "predicate": null,
+                                                                    "description": "attrs['height']<500",
+                                                                    "type": "single",
+                                                                    "range": {
+                                                                        "clazz": "SimpleContinusRange",
+                                                                        "parent": null,
+                                                                        "isInclude": null,
+                                                                        "type": "fitValue",
+                                                                        "max": 500,
+                                                                        "rightOpen": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        });
+                                        console.log(data);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: 'get',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerCt;
+                                        if (form.isValid()) {
+                                            var data = form.getValue();
+                                            console.log(data);
+                                            window.rawData = data;
+                                        }
+                                    }
+                                },
+
+                            ]
+                        },
+                        {
+                            xtype: 'simple_constraint_range_form',
+                            resizable: true,
+                            width: 650,
+                            title: 'simple_constraint_range_form',
+                            contentAttributeStore: productContentStore,
+                            skuAttribute: skuAttribute,
+                            tbar: [
+                                {
+                                    xtype: 'button',
+                                    text: 'set',
+                                    menu: [
+                                        {
+                                            text: '固定值',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*
+                                                                                                form.setValue({
+                                                                                                    "clazz": "SimpleConstraintRange",
+                                                                                                    "predicate": {
+                                                                                                        "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                                                                        "conditionType": "normal",
+                                                                                                        "operation": {
+                                                                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.LogicalOperation",
+                                                                                                            "operations": [
+                                                                                                                {
+                                                                                                                    "clazz": "com.qpp.cgp.domain.executecondition.operation.CompareOperation",
+                                                                                                                    "operations": [
+                                                                                                                        {
+                                                                                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.value.VariableValue",
+                                                                                                                            "name": "1857701",
+                                                                                                                            "valueType": "STRING"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.value.FixValue",
+                                                                                                                            "valueType": "String",
+                                                                                                                            "value": "1857703"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "operator": "!=",
+                                                                                                                    "operationType": "simple"
+                                                                                                                }
+                                                                                                            ],
+                                                                                                            "operator": "AND"
+                                                                                                        },
+                                                                                                        "type": "normal"
+                                                                                                    },
+                                                                                                    "isInclude": false,
+                                                                                                    "type": "single",
+                                                                                                    "description": "12123",
+                                                                                                    "range": {
+                                                                                                        "clazz": "SimpleContinusRange",
+                                                                                                        "parent": null,
+                                                                                                        "isInclude": null,
+                                                                                                        "type": "fitValue",
+                                                                                                        "max": 123123,
+                                                                                                        "rightOpen": true
+                                                                                                    }
+                                                                                                });
+                                                */
+
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.FixedConstraintRangeDTO);
+                                            }
+                                        },
+                                        {
+                                            text: '表达式',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*  form.setValue({
+                                                      "clazz": "SimpleConstraintRange",
+                                                      "isInclude": false,
+                                                      "type": "single",
+                                                      "description": "123123",
+                                                      "range": {
+                                                          "type": "expressionValue",
+                                                          "parent": null,
+                                                          "isInclude": null,
+                                                          "minExp": "function expression(args){var context = args;return (12312313);}",
+                                                          "leftOpen": false,
+                                                          "maxExp": "function expression(args){var context = args;return (123123213);}",
+                                                          "rightOpen": false
+                                                      }
+                                                  });*/
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.DynamicConstraintRangeDTO);
+
+                                            }
+                                        },
+                                        {
+                                            text: '自定义',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*   form.setValue({
+                                                       "clazz": "SimpleConstraintRange",
+                                                       "isInclude": false,
+                                                       "type": "single",
+                                                       "description": "213213",
+                                                       "range": {
+                                                           "type": "diyExpressionValue",
+                                                           "parent": null,
+                                                           "isInclude": null,
+                                                           "rangeExpression": "function expression(args){var context = args;return (123123123);}"
+                                                       }
+                                                   });*/
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.CustomConstraintRangeDTO);
+
+                                            }
+                                        }
+                                        , {
+                                            text: '组合范围',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*   form.setValue({
+                                                       "clazz": "SimpleConstraintRange",
+                                                       "isInclude": false,
+                                                       "predicate": null,
+                                                       "type": "composite",
+                                                       "description": "123123",
+                                                       "range": {
+                                                           "clazz": "CompositeContinusRange",
+                                                           "mergeStrategy": "INTERSECTION",
+                                                           "children": [
+                                                               {
+                                                                   "clazz": "SimpleContinusRange",
+                                                                   "parent": null,
+                                                                   "isInclude": null,
+                                                                   "type": "fitValue",
+                                                                   "max": 123213,
+                                                                   "rightOpen": true
+                                                               },
+                                                               {
+                                                                   "clazz": "SimpleContinusRange",
+                                                                   "parent": null,
+                                                                   "isInclude": null,
+                                                                   "type": "expressionValue",
+                                                                   "minExp": "function expression(args){var context = args;return (123);}",
+                                                                   "leftOpen": false,
+                                                                   "maxExp": "function expression(args){var context = args;return (456);}",
+                                                                   "rightOpen": false
+                                                               },
+                                                               {
+                                                                   "clazz": "SimpleContinusRange",
+                                                                   "parent": null,
+                                                                   "isInclude": null,
+                                                                   "type": "diyExpressionValue",
+                                                                   "rangeExpression": "function expression(args){var context = args;return (1234);}"
+                                                               },
+                                                               {
+                                                                   "clazz": "CompositeContinusRange",
+                                                                   "mergeStrategy": "INTERSECTION",
+                                                                   "children": [
+                                                                       {
+                                                                           "clazz": "SimpleContinusRange",
+                                                                           "parent": null,
+                                                                           "isInclude": null,
+                                                                           "type": "fitValue",
+                                                                           "max": 123123,
+                                                                           "rightOpen": true
+                                                                       }
+                                                                   ]
+                                                               }
+                                                           ]
+                                                       }
+                                                   });*/
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.CompositeContinusRangeDTO);
+
+                                            }
+                                        }
+                                        , {
+                                            text: '内置函数',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*   form.setValue({
+                                                       "clazz": "SimpleConstraintRange",
+                                                       "isInclude": true,
+                                                       "type": "innerFunction",
+                                                       "description": "123213",
+                                                       "customFunctionCode": 38
+                                                   });*/
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.BuildInFuncConstraintRangeDTO);
+
+                                            }
+                                        },
+                                        {
+                                            text: '选项值',
+                                            handler: function () {
+                                                var form = this.up('form');
+                                                /*
+                                                                                                form.setValue({
+                                                                                                    "clazz": "SimpleConstraintRange",
+                                                                                                    "isInclude": false,
+                                                                                                    "predicate": null,
+                                                                                                    "type": "single",
+                                                                                                    "description": "123213",
+                                                                                                    "range": {
+                                                                                                        "clazz": "MultiContinousConstraintRange",
+                                                                                                        "parent": null,
+                                                                                                        "isInclude": null,
+                                                                                                        "type": "MultiContinousConstraintRange",
+                                                                                                        "options": [
+                                                                                                            120449117,
+                                                                                                            120449119
+                                                                                                        ]
+                                                                                                    }
+                                                                                                });
+                                                */
+                                                form.diySetValue(CGP.common.range.config.Config.mockData.MultiAttributeOptionRangeDTO);
+                                            }
+                                        }
+
+
+                                    ],
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: 'get',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerCt;
+                                        if (form.isValid()) {
+                                            var data = form.diyGetValue();
+                                            console.log(data);
+                                            window.rawData = data;
+                                        }
+                                    }
+                                },
+
+                            ],
+                        },
+                        {
+                            xtype: 'switch_constraint_range_form',
+                            width: 1000,
+                            title: 'switch_constraint_range_form',
+                            contentAttributeStore: productContentStore,
+                            skuAttribute: skuAttribute,
+                            tbar: [
+                                {
+                                    xtype: 'button',
+                                    text: 'set',
+                                    handler: function (data) {
+                                        var form = this.up('form');
+                                        form.setValue({
+                                            "clazz": "SwitchConstraintRange",
+                                            "isInclude": true,
+                                            "predicate": null,
+                                            "description": "12321",
+                                            "expression": {
+                                                "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                "conditionType": "custom",
+                                                "operation": {
+                                                    "operations": [],
+                                                    "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                    "expression": "function expression(args){var context = args;return (123);}"
+                                                }
+                                            },
+                                            "caseGrid": [
+                                                {
+                                                    "casePredicate": {
+                                                        "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                        "conditionType": "custom",
+                                                        "operation": {
+                                                            "operations": [],
+                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                            "expression": "function expression(args){var context = args;return (1232132131);}"
+                                                        }
+                                                    },
+                                                    "range": {
+                                                        "clazz": "SimpleConstraintRange",
+                                                        "isInclude": true,
+                                                        "predicate": null,
+                                                        "type": "single",
+                                                        "description": "123123",
+                                                        "range": {
+                                                            "clazz": "SimpleContinusRange",
+                                                            "parent": null,
+                                                            "isInclude": null,
+                                                            "type": "fitValue",
+                                                            "max": 123123123,
+                                                            "rightOpen": true
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "casePredicate": {
+                                                        "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                        "conditionType": "custom",
+                                                        "operation": {
+                                                            "operations": [],
+                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                            "expression": "function expression(args){var context = args;return (3213123);}"
+                                                        }
+                                                    },
+                                                    "range": {
+                                                        "clazz": "CompositeConstraintRange",
+                                                        "isInclude": false,
+                                                        "isBreak": true,
+                                                        "predicate": null,
+                                                        "description": "12321",
+                                                        "ranges": [
+                                                            {
+                                                                "index": 1,
+                                                                "clazz": "SimpleConstraintRange",
+                                                                "isInclude": false,
+                                                                "predicate": null,
+                                                                "type": "single",
+                                                                "description": "123213",
+                                                                "range": {
+                                                                    "clazz": "SimpleContinusRange",
+                                                                    "parent": null,
+                                                                    "isInclude": null,
+                                                                    "type": "fitValue",
+                                                                    "max": 123213,
+                                                                    "rightOpen": true
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "casePredicate": {
+                                                        "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                        "conditionType": "custom",
+                                                        "operation": {
+                                                            "operations": [],
+                                                            "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                            "expression": "function expression(args){var context = args;return (12312313);}"
+                                                        }
+                                                    },
+                                                    "range": {
+                                                        "clazz": "SwitchConstraintRange",
+                                                        "isInclude": false,
+                                                        "predicate": null,
+                                                        "description": "12312",
+                                                        "expression": {
+                                                            "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                            "conditionType": "custom",
+                                                            "operation": {
+                                                                "operations": [],
+                                                                "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                                "expression": "function expression(args){var context = args;return (123);}"
+                                                            }
+                                                        },
+                                                        "caseGrid": [
+                                                            {
+                                                                "casePredicate": {
+                                                                    "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                                                                    "conditionType": "custom",
+                                                                    "operation": {
+                                                                        "operations": [],
+                                                                        "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                                                        "expression": "function expression(args){var context = args;return (123123);}"
+                                                                    }
+                                                                },
+                                                                "range": {
+                                                                    "clazz": "SimpleConstraintRange",
+                                                                    "isInclude": false,
+                                                                    "predicate": null,
+                                                                    "description": "3123",
+                                                                    "type": "single",
+                                                                    "range": {
+                                                                        "clazz": "SimpleContinusRange",
+                                                                        "parent": null,
+                                                                        "isInclude": null,
+                                                                        "type": "fitValue",
+                                                                        "max": 12312,
+                                                                        "rightOpen": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        });
+                                        console.log(data);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: 'get',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerCt;
+                                        if (form.isValid()) {
+                                            var data = form.getValue();
+                                            console.log(data);
+                                            window.rawData = data;
+                                        }
+                                    }
+                                },
+
+                            ]
+                        },
+                        {
+                            xtype: 'composite_constraint_range_form',
+                            width: 1000,
+                            title: 'composite_constraint_range_form',
+                            contentAttributeStore: productContentStore,
+                            skuAttribute: skuAttribute,
+                            tbar: [
+                                {
+                                    xtype: 'button',
+                                    text: 'set',
+                                    handler: function (data) {
+                                        var form = this.up('form');
+                                        form.setValue({
+                                            "clazz": "CompositeConstraintRange",
+                                            "isInclude": true,
+                                            "isBreak": false,
+                                            "predicate": null,
+                                            "ranges": [
+                                                {
+                                                    "clazz": "SimpleConstraintRange",
+                                                    "isInclude": false,
+                                                    "predicate": null,
+                                                    "type": "single",
+                                                    "description": "123213",
+                                                    "range": {
+                                                        "clazz": "SimpleContinusRange",
+                                                        "parent": null,
+                                                        "isInclude": null,
+                                                        "type": "fitValue",
+                                                        "max": 123213,
+                                                        "rightOpen": true
+                                                    }
+                                                }
+                                            ]
+                                        });
+                                        console.log(data);
+                                    }
+                                },
+                                {
+                                    xtype: 'button',
+                                    text: 'get',
+                                    handler: function (btn) {
+                                        var form = btn.ownerCt.ownerCt;
+                                        if (form.isValid()) {
+                                            var data = form.getValue();
+                                            console.log(data);
+                                            window.rawData = data;
+                                        }
+                                    }
+                                },
+
+                            ]
+                        },
+                    ]
+                }
+            ]
+        });
+    })
+</script>
+</html>
+
+
+
+
+
+
+

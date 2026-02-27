@@ -1,0 +1,146 @@
+Ext.syncRequire(['CGP.mmaterialprocess.mbom.model.Material', 'CGP.mmaterialprocess.mbom.override.Filter']);
+Ext.define("CGP.mmaterialprocess.mbom.view.information.views.BomTree", {
+    extend: "Ext.tree.Panel",
+    mixins: {
+        Filter: 'CGP.mmaterialprocess.mbom.override.Filter'
+    },
+    width: 350,
+    collapsible: true,
+    header: false,
+    config: {
+        rootVisible: true,
+        useArrows: true,
+        viewConfig: {
+            stripeRows: true
+        }
+    },
+    autoScroll: true,
+    children: null,
+    itemId: 'bomTree',
+    selModel: {
+        selType: 'rowmodel'
+    },
+
+    initComponent: function () {
+        var me = this;
+        var controller = Ext.create('CGP.mmaterialprocess.mbom.controller.Controller');
+        var store = Ext.create('CGP.mmaterialprocess.mbom.store.BomTree',{
+            root: {
+                id: me.record.get('id'),
+                name: me.record.get('name'),
+                type: me.record.get('type'),
+                icon: me.record.get('type') == 'MaterialSpu' ? '../mbom/S.png' : '../mbom/T.png'
+            }/*,
+            params: {
+                type: 'material'
+            }*/
+        });
+        me.store = store;
+        //me.store.filter('type', 'MaterialSpu', true, false);
+        store.on('load', function (store,node,records) {
+            Ext.Array.each(records,function(item){
+                var type = item.get('type');
+                if (type == 'MaterialType') {
+                    item.set('icon', '../mbom/T.png');
+                } else if(type == 'MaterialSpu'){
+                    item.set('icon', '../mbom/S.png');
+                }else{
+                    item.set('icon', '../mbom/B.png');
+                }
+            });
+            Ext.each(records,function(item){
+                if('root'!=item.data.id){
+                    item.setId(item.data.parentId+'-'+item.data.id);
+                    item.commit();
+                }
+            });
+        });
+
+        me.columns = [
+            {
+                xtype: 'treecolumn',
+                text: i18n.getKey('name'),
+                width: 350,
+                dataIndex: 'name',
+                //locked: true,
+                renderer: function (value, metadata, record) {
+                    return record.get("name");
+                }
+            },
+            {
+                text: i18n.getKey('type'),
+                width: 200,
+                dataIndex: 'type',
+                renderer: function (value) {
+                    var type;
+                    if (value == 'MaterialSpu') {
+                        type = '<div style="color: green">' + i18n.getKey('MMU') + '</div>'
+                    } else if (value == 'MaterialType') {
+                        type = '<div style="color: blue">' + i18n.getKey('MMT') + '</div>'
+                    }
+                    return type;
+                }
+
+            }
+        ];
+        me.listeners = {
+            select: function (rowModel, record) {
+                var materialId = record.get('id');
+                var isLeaf = record.get('isLeaf');
+                var parentId = record.get('parentId');
+                var centerPanel = rowModel.view.ownerCt.ownerCt.getComponent('centerPanel');
+                var treeStore = me.getStore();
+                //controller.refreshData(record, centerPanel, isLeaf, parentId);
+            },
+            itemcontextmenu: function (view, record, item, index, e, eOpts) {
+                var centerPanel = view.ownerCt.ownerCt.getComponent('centerPanel');
+                var parentId = record.get('parentId');
+                var isLeaf = record.get('isLeaf');
+                //controller.itemEventMenu(view, record, e, parentId, isLeaf);
+            },
+            itemexpand: function (node) {
+                if (node.childNodes.length > 0) {//展开节点时，更改父节点图标样式
+                    //node.getUI().getIconEl().src="../themes/images/default/editor/edit-word-text.png";
+                }
+                //更改当前节点下的所有子节点的图标
+                for (var i = 0, len = node.childNodes.length; i < len; i++) {
+                    var curChild = node.childNodes[i];
+                    var type = curChild.get('type');
+                    var isLeaf = curChild.get('isLeaf');
+                    if (type == 'MaterialType') {
+                        curChild.set('icon', '../mbom/T.png');
+                    } else if(type == 'MaterialSpu'){
+                        curChild.set('icon', '../mbom/S.png');
+                    }else{
+                        curChild.set('icon', '../mbom/B.png');
+                    }
+                }
+            },
+            beforeload: function(sto,operation,e){
+                var type = operation.node.get('type');
+                var clazz;
+                if(operation.node.raw){
+                    clazz = operation.node.raw.clazz;
+                }
+                var parentNode = operation.node.parentNode;
+                if(clazz){
+                    /*sto.proxy.extraParams = {
+                     type: 'bomitem',
+                     materialId: parentNode.get('id')
+                     };*/
+                    var idRealArray = parentNode.get('id').split('-');
+                    var realId = idRealArray[idRealArray.length-1];
+                    sto.proxy.url = mBomApiPath + 'api/admin/materials/bomTree/{id}/children?type=bomitem&materialId='+realId;
+                    delete sto.proxy.extraParams;
+                }else{
+                    /*sto.proxy.extraParams = {
+                     type: 'material'
+                     };*/
+                    sto.proxy.url = mBomApiPath + 'api/admin/materials/bomTree/{id}/children?type=material';
+                }
+            }
+        };
+        me.callParent(arguments);
+
+    }
+});

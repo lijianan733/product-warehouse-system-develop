@@ -1,0 +1,705 @@
+<!-- Created by nan on 2021/12/8 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>operationLogEdit</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/custom-theme/custom_theme.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../../partials/test/config/NewInputConditionData.js"></script>
+    <script type="text/javascript"
+            src="../../../../js/product/view/productattributeprofile/model/ProfileModel.js"></script>
+    <script type="text/javascript"
+            src="../../../../js/product/view/productattributeprofile/store/ProfileStore.js"></script>
+    <script type="text/javascript" src="../../../../js/product/view/mappinglink/model/MappingLinkModel.js"></script>
+    <script type="text/javascript" src="../../../../js/common/valueExV3/ComboValueExFieldV2.js"></script>
+    <script type="text/javascript" src="./config/attribute.js"></script>
+    <script type="text/javascript" src="./configData.js"></script>
+    <script>
+        Ext.Loader.syncRequire([
+            'CGP.common.condition',
+            'CGP.common.condition.view.customexpression.ExpressionFieldV2'
+
+        ]);
+        Ext.onReady(function () {
+            //条件组件修改
+            //属性版本   53900447
+            //http://localhost:8035/product-warehouse-system/partials/test/condition/testCondition.html?attributeVersionId=53900447
+            var page = Ext.create('Ext.container.Viewport', {
+                layout: 'fit'
+            });
+            var productContentData = JSBuildProductContentData(33248940, null);
+            var productContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                data: productContentData
+            });
+            var rtTypeContentData = JSBuildMaterialContentData(null, 'materialAttrs', 8894210);
+            var rtTypeContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                data: rtTypeContentData
+            });
+            var productController = Ext.create('CGP.product.view.productconfig.controller.Controller');
+            var contentData = productController.buildPMVTContentData(133829);
+            var contentAttributeStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                storeId: 'contentAttributeStore',
+                data: productContentData.concat(rtTypeContentData)
+            });
+            var profileStore = Ext.create('CGP.product.view.productattributeprofile.store.ProfileStore', {
+                storeId: 'profileStore',//创建一个profileStore用于其他位置引用
+                params: {
+                    filter: Ext.JSON.encode([{
+                        name: 'productId',
+                        type: 'number',
+                        value: 55996791
+                    }])
+                }
+            });
+            var nantestStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                storeId: 'nantestStore',
+                data: [
+                    {
+                        key: 'qty',
+                        type: 'skuAttribute',
+                        valueType: 'Number',
+                        selectType: 'NON',
+                        attrOptions: [],
+                        required: true,
+                        displayName: 'Qty',
+                        path: 'args.context.nanteste',//该属性在上下文中的路径
+                        attributeInfo: {}
+                    },
+                    {
+                        key: 'nantest',
+                        type: 'skuAttribute',
+                        valueType: 'Number',
+                        selectType: 'NON',
+                        attrOptions: [],
+                        required: true,
+                        displayName: 'nantest',
+                        path: 'args.context.nanteste',//该属性在上下文中的路径
+                        attributeInfo: {}
+                    }
+                ]
+            });
+            var form = Ext.widget('errorstrickform', {
+                layout: {
+                    type: 'auto',
+                },
+                autoScroll: true,
+                defaults: {
+                    width: 450,
+                    margin: '5 25 5 25',
+                },
+                items: [
+
+                    {
+                        xtype: 'atag_displayfield',
+                        fieldLabel: i18n.getKey('id'),
+                        name: '_id',
+                        value: '133829',
+                        clickHandler: function (field) {
+                            console.log(field.getValue());
+                        }
+                    },
+                    {
+                        xtype: 'valueexfield',
+                        itemId: 'total',
+                        name: 'total',
+                        fieldLabel: i18n.getKey('total'),
+                    },
+                    {
+                        xtype: 'combovalueexfield',
+                        name: 'mixableCondition',
+                        itemId: 'mixableCondition',
+                        fieldLabel: i18n.getKey('混排执行条件'),
+                        tipInfo: '当是否混排为是的时候,运行该配置，运行结果为是，就执行混排，否就不执行混排',
+                        exampleData: [
+                            {
+                                display: i18n.getKey('是'),
+                                expression: "function expression(args) { return true; }",
+                                tag: 'true'
+                            },
+                            {
+                                display: i18n.getKey('否'),
+                                expression: "function expression(args) { return false; }",
+                                tag: 'false'
+                            },
+                        ]
+                    },
+                    {
+                        xtype: 'combo_valueex_fieldv2',
+                        name: 'combo_valueex_fieldv2',
+                        itemId: 'combo_valueex_fieldv2',
+                        fieldLabel: i18n.getKey('combo_valueex_fieldv2'),
+                        exampleData: [
+                            {
+                                display: i18n.getKey('是'),
+                                expression: "function expression(args) { return true; }",
+                                tag: 'true'
+                            },
+                            {
+                                display: i18n.getKey('否'),
+                                expression: "function expression(args) { return false; }",
+                                tag: 'false'
+                            },
+                        ]
+                    },
+                    {
+                        xtype: 'expressionfield',
+                        itemId: 'expressionfield1',
+                        name: 'expressionfield1',
+                        fieldLabel: i18n.getKey('expressionfield'),
+                        expressionConfig: {
+                            contentAttributeStore: Ext.data.StoreManager.get('contentAttributeStore'),
+                        },
+                    },
+                    //rtType作为上下文
+                    {
+                        xtype: 'expressionfield',
+                        itemId: 'expressionfield',
+                        name: 'expressionfield',
+                        fieldLabel: i18n.getKey('物料上下文'),
+                        expressionConfig: {
+                            contentAttributeStore: rtTypeContentStore
+                        },
+                    },
+
+                    {
+                        name: 'customTypeComp',
+                        itemId: 'customTypeComp',
+                        xtype: 'valueexfield',
+                        fieldLabel: i18n.getKey('rtType'),
+                        width: 380,
+                        commonPartFieldConfig: {
+                            expressionConfig: {
+                                value: 'sdfasssssss'
+                            },
+                            defaultValueConfig: {
+                                type: 'Boolean',
+                            }
+                        },
+                    },
+                    {
+                        xtype: 'gridfieldwithcrudv2',
+                        fieldLabel: i18n.getKey('assets'),
+                        itemId: 'assets',
+                        name: 'assets',
+                        height: 200,
+                        width: 350,
+                        gridConfig: {
+                            autoScroll: true,
+                            viewConfig: {
+                                autoScroll: true,
+                            },
+                            store: Ext.create('Ext.data.Store', {
+                                autoSync: true,
+                                fields: [
+                                    {
+                                        name: 'valueEx',
+                                        type: 'object'
+                                    },
+                                    {
+                                        name: 'valueEx2',
+                                        type: 'object'
+                                    },
+                                ],
+                                data: []
+                            }),
+                            columns: [
+                                {
+                                    xtype: 'valueexcomponentcolumn'
+                                }
+                            ]
+                        },
+                        winConfig: {
+                            formConfig: {
+                                width: 500,
+                                defaults: {
+                                    width: 450
+                                },
+                                items: [
+                                    {
+                                        xtype: 'uxfieldcontainer',
+                                        name: 'valueEx',
+                                        itemId: 'valueEx',
+                                        defaults: {},
+                                        items: [
+                                            {
+                                                xtype: 'valueexfield',
+                                                name: 'valueEx',
+                                                itemId: 'valueEx',
+                                                width: 450,
+                                                fieldLabel: i18n.getKey('valueEx'),
+                                                commonPartFieldConfig: {
+                                                    defaultValueConfig: {
+                                                        type: 'Number',
+                                                        clazz: 'com.qpp.cgp.value.ConstantValue',
+                                                        typeSetReadOnly: true,
+                                                        clazzSetReadOnly: false
+                                                    }
+                                                },
+                                                value: {
+                                                    clazz: "com.qpp.cgp.value.ConstantValue",
+                                                    constraints: [],
+                                                    type: "Number",
+                                                    value: 22222333333,
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        xtype: 'valueexfield',
+                                        name: 'valueEx2',
+                                        itemId: 'valueEx2',
+                                        fieldLabel: i18n.getKey('valueEx'),
+                                        commonPartFieldConfig: {
+                                            defaultValueConfig: {
+                                                type: 'Boolean',
+                                                clazz: 'com.qpp.cgp.value.ConstantValue',
+                                                typeSetReadOnly: true,
+                                                clazzSetReadOnly: false
+                                            }
+                                        },
+                                        value: {
+                                            clazz: "com.qpp.cgp.value.ConstantValue",
+                                            constraints: [],
+                                            type: "Boolean",
+                                            value: false,
+                                        }
+                                    }
+
+                                ],
+                            }
+                        },
+                    },
+                    {
+                        xtype: 'combovalueexfield',
+                        fieldLabel: i18n.getKey('是否为混排的大版'),
+                        name: 'condition',
+                        itemId: 'condition',
+                        resultType: 'Boolean',
+                        returnType: 'expression',
+                        width: 350,
+
+                        tipInfo: '该条件先于选版表达式执行,执行结果为true的大版才能到下一步选版表达式处进一步筛选。',
+                        exampleData: [
+                            {
+                                display: '是',
+                                expression: "function expression(args) { return args.context.mixRange == 'ORDERITEM' || args.context.mixRange == 'ORDER'; }",
+                                tag: 'true'
+                            },
+                            {
+                                display: '否',
+                                expression: "function expression(args) { return args.context.mixRange == 'NONE' || args.context.mixRange == 'UNKNOWN'; }",
+                                tag: 'false'
+                            },
+                        ]
+                    },
+                    {
+                        xtype: 'combovalueexfield',
+                        fieldLabel: i18n.getKey('是否为混排的大版2'),
+                        name: 'condition2',
+                        itemId: 'condition2',
+                        resultType: 'String',
+                        returnType: 'expression',
+                        width: 350,
+                        tipInfo: '该条件先于选版表达式执行,执行结果为true的大版才能到下一步选版表达式处进一步筛选。',
+                        exampleData: [
+                            {
+                                display: '模板1',
+                                expression: "function expression(args) { return 模板1; }",
+                                tag: 'true'
+                            },
+                            {
+                                display: '模板2',
+                                expression: "function expression(args) { return 模板2; }",
+                                tag: 'false'
+                            },
+                        ]
+                    },
+                    {
+                        xtype: 'conditionfieldv3',
+                        checkOnly: true,
+                        fieldLabel: i18n.getKey('三种上下文'),
+                        itemId: 'conditionfieldv3',
+                        width: 500,
+                        allowBlank: true,
+                        contentData: contentData,
+                        conditionDTO: {
+                            "clazz": "com.qpp.cgp.domain.executecondition.InputCondition",
+                            "conditionType": "custom",
+                            "operation": {
+                                "operations": [],
+                                "clazz": "com.qpp.cgp.domain.executecondition.operation.CustomExpressionOperation",
+                                "expression": "function expression(args){return true;}"
+                            }
+                        },
+                        conditionWindowConfig: {
+                            conditionFieldContainerConfig: {
+                                conditionPanelItems: {
+                                    diyConditionGridPanel: {
+                                        xtype: 'conditiongrid',
+                                        operationType: 'nantest',
+                                        title: i18n.getKey('nantest'),
+                                        hideConditionModel: true,
+                                        collapsed: false,
+                                        contentAttributeStore: contentAttributeStore,
+                                        itemId: 'simpleConditionGrid22222',
+                                    },
+                                }
+                            }
+                        }
+
+                    },
+                    {
+                        xtype: 'attributejsexpressioninputfield',
+                        attribute: attributeData.attribute[3],
+                        labelAlign: 'left',
+                        width: 500,
+                        JSExpressionInputFieldConfig: {
+                            contextData: contentData
+                        },
+                        name: 'attributejsexpressioninputfield',
+                        fieldLabel: i18n.getKey('attributejsexpression inputfield'),
+                    },
+                    {
+                        xtype: 'conditionfieldcontainer',
+                        width: '70%',
+                        colspan: 2,
+                        height: 350,
+                        itemId: 'conditionfieldcontainer',
+                        name: 'conditionfieldcontainer',
+                        minHeight: 150,
+                        fieldLabel: i18n.getKey('conditionfield container'),
+                        contentData: contentData,
+                        conditionPanelItems: {
+                            qtyConditionGridPanel: {
+                                hidden: true,
+                            },
+                            diyConditionGridPanel: {
+                                xtype: 'conditiongrid',
+                                title: i18n.getKey('nantest'),
+                                hideConditionModel: true,
+                                collapsed: false,
+                                contentAttributeStore: contentAttributeStore,
+                                itemId: 'simpleConditionGrid2',
+                            }
+                        }
+                    },
+                    {
+                        xtype: 'conditiongrid',
+                        title: i18n.getKey('简单条件'),
+                        hideConditionModel: false,
+                        colspan: 2,
+                        width: '70%',
+                        contentAttributeStore: Ext.data.StoreManager.lookup('contentAttributeStore'),
+                    },
+                    {
+                        xtype: 'conditionvaluegrid',
+                        itemId: 'conditionValueGrid',
+                        colspan: 2,
+                        width: '70%',
+                        allowBlank: false,
+                        outputValueComponent: {
+                            xtype: 'textfield',
+                            itemId: 'outputValue',
+                            name: 'outputValue',
+                            width: 350,
+                            fieldLabel: i18n.getKey('outputValue'),
+                            diySetValue: function (data) {
+                                var me = this;
+                                me.setValue(data.value);
+                            },
+                            diyGetValue: function () {
+                                var me = this;
+                                return {
+                                    value: me.getValue(),
+                                    clazz: 'clazz'
+                                }
+                            }
+
+                        }
+                    },
+                    {
+                        xtype: 'conditionvaluegridfield',
+                        itemId: 'conditionvaluegridfield',
+                        colspan: 2,
+                        allowBlank: false,
+                        outputValueComponent: {
+                            xtype: 'textfield',
+                            itemId: 'outputValue',
+                            name: 'outputValue',
+                            width: 350,
+                            fieldLabel: i18n.getKey('outputValue'),
+                            diySetValue: function (data) {
+                                var me = this;
+                                me.setValue(data.value);
+                            },
+                            diyGetValue: function () {
+                                var me = this;
+                                return {
+                                    value: me.getValue(),
+                                    clazz: 'com.qpp.cgp.domain.executecondition.operation.value.FixValue',
+                                }
+                            }
+
+                        },
+                        name: 'fileUrlConditionDTO',
+                        width: 800,
+                        minHeight: 100,
+                        fieldLabel: '模板文件',
+                    },
+                    {
+                        xtype: 'expression_textarea',
+                        height: 350,
+                        width: 600,
+                        name: 'expression_textarea',
+                        itemId: 'expression_textarea',
+                        allowBlank: false,
+                        fieldLabel: 'tree状上下文',
+                        contextType: 'profile',
+                        profileStore: profileStore,
+                        contentAttributeStore: Ext.data.StoreManager.lookup('contentAttributeStore'),
+                    },
+                    {
+                        xtype: 'expression_textarea',
+                        height: 350,
+                        width: 600,
+                        name: 'expression_textarea_diyContext',
+                        itemId: 'expression_textarea_diyContext',
+                        allowBlank: false,
+                        fieldLabel: '自定义上下文',
+                        contextType: 'diyContext',
+                        customConditionWindowCfg: {
+                            diyContextPanelCfg: {
+                                xtype: 'treepanel',
+                                title: 'MMVT上下文结构示例数据',
+                                header: false,
+                                border: false,
+                                rootVisible: false,
+                                store: {
+                                    xtype: "treestore",
+                                    fields: ['text', 'value'],
+                                    root: {
+                                        expanded: true,
+                                        children: (function () {
+                                            var data = {
+                                                indicators: [
+                                                    {
+                                                        "impressionId": 14965547,
+                                                        "impressionName": "大版0",
+                                                        "isSupported": "模拟值",
+                                                        "lossArea": "模拟值",
+                                                        "printQty": "模拟值",
+                                                        "sheetTemplatesQty": {
+                                                            "15686550": "模拟值"
+                                                        },
+                                                        "sheetTemplateNamesQty": {
+                                                            "aa": "模拟值"
+                                                        }
+                                                    },
+                                                    {
+                                                        "impressionId": 37814469,
+                                                        "impressionName": "123",
+                                                        "isSupported": "模拟值",
+                                                        "lossArea": "模拟值",
+                                                        "printQty": "模拟值",
+                                                        "sheetTemplatesQty": {
+                                                            "37681421": "模拟值"
+                                                        },
+                                                        "sheetTemplateNamesQty": {
+                                                            "123": "模拟值"
+                                                        }
+                                                    }
+                                                ]
+                                            };
+                                            var treeData = JSJsonToTree(data);
+                                            return treeData;
+
+                                        })()
+                                    },
+                                },
+                                columns: [
+                                    {
+                                        xtype: 'actioncolumn',
+                                        width: 30,
+                                        items: [
+                                            {
+                                                iconCls: 'icon_ux_left',
+                                                tooltip: '插入到表达式',
+                                                isDisabled: function (view, rowIndex, colIndex, meta, record) {
+                                                    if (record.isLeaf() == true) {
+                                                        return false;
+                                                    } else {
+                                                        throw '故意'
+                                                    }
+                                                },
+                                                handler: function (view, rowIndex, colIndex, a, b, record) {
+                                                    var grid = view.ownerCt;
+                                                    var arr = [];
+                                                    record.bubble(function (node) {
+                                                        if (node.isLeaf()) {
+                                                            arr.push(`["${node.get('text')}"]`);
+                                                        } else if (node.isRoot()) {
+                                                            arr.push(`arguments[0]`);
+                                                        } else if (node.get('text') == 'sheetTemplatesQty' ||
+                                                            node.get('text') == 'sheetTemplateNamesQty' ||
+                                                            node.get('text') == 'indicators' ||
+                                                            node.get('text') == 'context') {
+                                                            arr.push('.' + node.get('text'));
+                                                        } else {
+                                                            arr.push(`[${node.get('text')}]`);
+                                                        }
+                                                    });
+                                                    arr = arr.reverse();
+                                                    var attributePath = arr.join('');
+                                                    console.log(attributePath)
+                                                    var win = grid.up('[xtype=custom_condition_window]');
+                                                    win.insertAtCursor(attributePath);
+                                                    grid.getSelectionModel().select(record);
+                                                }
+                                            }]
+                                    },
+                                    {
+                                        text: 'key',
+                                        xtype: 'treecolumn',
+                                        dataIndex: 'text',
+                                        flex: 1,
+                                    },
+                                    {
+                                        text: 'value',
+                                        dataIndex: 'value',
+                                        flex: 1,
+                                    }
+                                ],
+                                listeners: {
+                                    afterrender: function () {
+                                        console.log(arguments);
+                                        this.ownerCt.ownerCt.getComponent('extraFeature').hide();
+                                        this.expandAll();
+                                    }
+                                }
+                            }
+                        },
+                    },
+                    {
+
+                        xtype: 'expressionfieldv2',
+                        fieldLable: 'expressionfieldv2',
+                        itemId: 'expressionfieldv2',
+                        name: 'expressionfieldv2',
+                        fieldLabel: 'expressionfieldv2',
+                        contentAttributeStore: Ext.data.StoreManager.lookup('contentAttributeStore'),
+                    }
+
+                ],
+                tbar: [
+                    {
+                        xtype: 'button',
+                        text: 'get',
+                        menu: [
+                            {
+                                text: '三种上下文',
+                                handler: function () {
+                                    var conditionfieldv3 = form.getComponent('conditionfieldv3');
+                                    console.log(conditionfieldv3.getValue());
+                                    console.log(conditionfieldv3.getExpression());
+                                }
+                            },
+                        ],
+                    },
+                    {
+                        xtype: 'button',
+                        text: 'set',
+                        menu: [
+                            {
+                                text: '三种上下文',
+                                handler: function (btn) {
+                                    var conditionfieldv3 = form.getComponent('conditionfieldv3');
+                                    conditionfieldv3.setValue(configData.conditionfieldv3);
+                                }
+                            },
+                        ],
+                    },
+                    {
+                        xtype: 'button',
+                        text: 'window',
+                        handler: function (btn) {
+                            var win = Ext.create('Ext.window.Window', {
+                                width: 800,
+                                height: 500,
+                                maximizable: true,
+                                layout: 'fit',
+                                items: [
+                                    {
+                                        xtype: 'errorstrickform',
+                                        isValidForItems: true,
+                                        maxHeight: '100%',
+                                        defaults: {
+                                            margin: '5 25 5 25',
+                                            allowBlank: false,
+                                        },
+                                        layout: 'vbox',
+                                        items: [
+                                            {
+                                                name: 'description',
+                                                itemId: 'description',
+                                                xtype: 'textfield',
+                                                width: 350,
+                                                fieldLabel: i18n.getKey('description')
+                                            },
+                                            {
+                                                name: 'outputValueType',
+                                                itemId: 'outputValueType',
+                                                xtype: 'hiddenfield',
+                                            },
+                                            {
+                                                name: 'clazz',
+                                                itemId: 'clazz',
+                                                xtype: 'hiddenfield',
+                                                value: 'com.qpp.cgp.domain.product.config.material.mapping2dto.MappingRule'
+                                            },
+                                            {
+                                                xtype: 'conditionfieldcontainer',
+                                                name: 'condition',
+                                                itemId: 'condition',
+                                                labelAlign: 'top',
+                                                flex: 1,
+                                                width: '100%',
+                                                height: '100%',
+                                                margin: '5 25 25 25',
+                                                allowBlank: true,
+                                                contentData: contentData,
+                                                rawData: null,
+                                                allowElse: true,//默认不使用else选项
+                                                functionTemplate: null,
+                                                fieldLabel: i18n.getKey('condition'),
+                                            }
+                                        ]
+                                    }
+                                ]
+                            });
+                            win.show();
+                        }
+                    }
+                ]
+            });
+            page.add(form);
+        })
+        var profileValues = {};
+    </script>
+</head>
+</head>
+<body>
+
+</body>
+</html>
+
+
+
+
+
+

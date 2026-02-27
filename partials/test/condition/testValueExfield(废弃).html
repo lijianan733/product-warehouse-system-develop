@@ -1,0 +1,234 @@
+<!-- Created by nan on 2021/6/1 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>operationLogEdit</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-lang.js"></script>
+</head>
+<script>
+    Ext.Loader.syncRequire([
+        'CGP.tools.createPathFile.view.createPathCompWindow'
+    ])
+    Ext.onReady(function () {
+        var productController = Ext.create('CGP.product.view.productconfig.controller.Controller');
+        var contentData = productController.buildPMVTContentData(133829);
+        var contentAttributeStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            storeId: 'contentAttributeStore',
+            data: contentData
+        });
+        var rtTypeContentData = JSBuildRtTypeContentData('457901');
+        var rtTypeContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+            data: rtTypeContentData
+        });
+        var page = Ext.create('Ext.container.Viewport', {
+            layout: 'fit',
+            items: [
+                {
+                    xtype: 'errorstrickform',
+                    layout: {
+                        type: 'vbox'
+                    },
+                    defaults: {
+                        margin: '5 25'
+                    },
+                    tbar: [
+                        {
+                            xtype: 'button',
+                            text: i18n.getKey('save'),
+                            handler: function (btn) {
+                                var combo = btn.ownerCt.ownerCt.getComponent('customTypeComp');
+                                console.log(combo.getValue());
+                                Ext.create('CGP.tools.createPathFile.view.createPathCompWindow').show()
+                            }
+                        },
+                        {
+                            xtype: 'button',
+                            text: i18n.getKey('set'),
+                            handler: function (btn) {
+                                var combo = btn.ownerCt.ownerCt.getComponent('customTypeComp');
+                                combo.setValue('185405,179434,185569,185621')
+                            }
+                        }
+                    ],
+                    items: [
+
+                        {
+                            xtype: 'atag_displayfield',
+                            fieldLabel: i18n.getKey('id'),
+                            name: '_id',
+                            value: '133829',
+                            clickHandler: function (field) {
+                                console.log(field.getValue());
+                            }
+                        },
+                        {
+                            xtype: 'valueexfield',
+                            itemId: 'total',
+                            name: 'total',
+                            fieldLabel: i18n.getKey('total'),
+                        },
+                        {
+                            xtype: 'combovalueexfield',
+                            name: 'mixableCondition',
+                            itemId: 'mixableCondition',
+                            fieldLabel: i18n.getKey('混排执行条件'),
+                            tipInfo: '当是否混排为是的时候,运行该配置，运行结果为是，就执行混排，否就不执行混排',
+                            exampleData: [
+                                {
+                                    display: i18n.getKey('是'),
+                                    expression: "function expression(args) { return true; }",
+                                    tag: 'true'
+                                },
+                                {
+                                    display: i18n.getKey('否'),
+                                    expression: "function expression(args) { return false; }",
+                                    tag: 'false'
+                                },
+                            ]
+                        },
+                        {
+                            xtype: 'expressionfield',
+                            itemId: 'expressionfield',
+                            name: 'expressionfield',
+                            fieldLabel: i18n.getKey('expressionfield'),
+                            expressionConfig: {
+                                contentAttributeStore: Ext.data.StoreManager.get('contentAttributeStore'),
+                            },
+                        },
+                        //rtType作为上下文
+                        {
+                            xtype: 'expressionfield',
+                            itemId: 'expressionfield',
+                            name: 'expressionfield',
+                            fieldLabel: i18n.getKey('rtTypeContentStore'),
+                            expressionConfig: {
+                                contentAttributeStore: rtTypeContentStore
+                            },
+                        },
+
+                        {
+                            name: 'customTypeComp',
+                            itemId: 'customTypeComp',
+                            xtype: 'valueexfield',
+                            fieldLabel: i18n.getKey('rtType'),
+                            width: 380,
+                            commonPartFieldConfig: {
+                                expressionConfig: {
+                                    value: 'sdfasssssss'
+                                },
+                                defaultValueConfig: {
+                                    type: 'Boolean',
+                                }
+                            },
+                        },
+                        {
+                            xtype: 'gridfieldwithcrudv2',
+                            fieldLabel: i18n.getKey('assets'),
+                            itemId: 'assets',
+                            name: 'assets',
+                            height: 200,
+                            width: 350,
+                            gridConfig: {
+                                autoScroll: true,
+                                viewConfig: {
+                                    autoScroll: true,
+                                },
+                                store: Ext.create('Ext.data.Store', {
+                                    autoSync: true,
+                                    fields: [
+                                        {
+                                            name: 'valueEx',
+                                            type: 'object'
+                                        },
+                                        {
+                                            name: 'valueEx2',
+                                            type: 'object'
+                                        },
+                                    ],
+                                    data: []
+                                }),
+                                columns: [
+                                    {
+                                        xtype: 'valueexcomponentcolumn'
+                                    }
+                                ]
+                            },
+                            winConfig: {
+                                formConfig: {
+                                    width: 500,
+                                    defaults: {
+                                        width: 450
+                                    },
+                                    items: [
+                                        {
+                                            xtype: 'uxfieldcontainer',
+                                            name: 'valueEx',
+                                            itemId: 'valueEx',
+                                            defaults: {},
+                                            items: [
+                                                {
+                                                    xtype: 'valueexfield',
+                                                    name: 'valueEx',
+                                                    itemId: 'valueEx',
+                                                    width: 450,
+                                                    fieldLabel: i18n.getKey('valueEx'),
+                                                    commonPartFieldConfig: {
+                                                        defaultValueConfig: {
+                                                            type: 'Number',
+                                                            clazz: 'com.qpp.cgp.value.ConstantValue',
+                                                            typeSetReadOnly: true,
+                                                            clazzSetReadOnly: false
+                                                        }
+                                                    },
+                                                    value: {
+                                                        clazz: "com.qpp.cgp.value.ConstantValue",
+                                                        constraints: [],
+                                                        type: "Number",
+                                                        value: 22222333333,
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            xtype: 'valueexfield',
+                                            name: 'valueEx2',
+                                            itemId: 'valueEx2',
+                                            fieldLabel: i18n.getKey('valueEx'),
+                                            commonPartFieldConfig: {
+                                                defaultValueConfig: {
+                                                    type: 'Boolean',
+                                                    clazz: 'com.qpp.cgp.value.ConstantValue',
+                                                    typeSetReadOnly: true,
+                                                    clazzSetReadOnly: false
+                                                }
+                                            },
+                                            value: {
+                                                clazz: "com.qpp.cgp.value.ConstantValue",
+                                                constraints: [],
+                                                type: "Boolean",
+                                                value: false,
+                                            }
+                                        }
+
+                                    ],
+                                }
+                            },
+                        }
+                    ]
+                }
+            ]
+        });
+    })
+</script>
+</head>
+<body>
+
+</body>
+</html>

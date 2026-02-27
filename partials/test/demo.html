@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!--<iframe src="../../node_modules/cgp-attribute-validation-form/index.html" frameborder="0" width="100%" height="100%" id="cgpFrame"></iframe>-->
+</body>
+<!--<script src="./demo.js"></script>-->
+<script>
+    function a(){
+        var cardStock = 47022903;
+        var sizeDeck = 103;
+        var cardSizeValue = 53006265;
+        var cardSizeValueMap = {
+            '53006265': {
+                length: 63,
+                width: 41
+            },
+            '45861443': {
+                length: 67,
+                width: 44
+            },
+            '45861442': {
+                length: 44.45,
+                width: 31.75
+            },
+            '45861444': {
+                length: 63.5,
+                width: 44.45
+            },
+            '45861445': {
+                length: 88.9,
+                width: 44.45
+            },
+            '45861446': {
+                length: 50.8,
+                width: 50.8
+            },
+            '45861447': {
+                length: 88.9,
+                width: 50.8
+            },
+            '45861448': {
+                length: 64.5,
+                width: 56
+            },
+            '45861449': {
+                length: 87,
+                width: 56
+            },
+            '45861450': {
+                length: 89,
+                width: 57
+            },
+            '45861451': {
+                length: 91,
+                width: 59
+            },
+            '45861452': {
+                length: 100,
+                width: 62
+            },
+            '53006266': {
+                length: 88,
+                width: 63
+            },
+            '53006267': {
+                length: 112,
+                width: 63
+            },
+            '45861453': {
+                length: 63.5,
+                width: 63.5
+            },
+            '45861454': {
+                length: 89,
+                width: 63.5
+            },
+            '45861455': {
+                length: 76.2,
+                width: 66
+            },
+            '45861456': {
+                length: 69.85,
+                width: 69.85
+            },
+            '45861457': {
+                length: 120,
+                width: 70
+            },
+            '45861458': {
+                length: 94,
+                width: 82.55
+            },
+            '45861459': {
+                length: 88.9,
+                width: 88.9
+            },
+            '45861460': {
+                length: 127,
+                width: 88.9
+            },
+            '45861461': {
+                length: 146,
+                width: 88.9
+            },
+            '45861462': {
+                length: 152,
+                width: 102
+            },
+            '45861463': {
+                length: 178,
+                width: 127
+            }
+        }
+        var thickArr = [{
+            cardStock: '47023041',
+            thick: 0.295,
+            cardQtyThicks: [{qty: 98, thick: 1}, {qty: 157, thick: 1.5}, {qty: 213, thick: 2},{qty: 427, thick: 4},{qty: 854, thick: 8}]
+        },{
+            cardStock: '47023049',
+            thick: 0.368,
+            cardQtyThicks: [{qty: 78, thick: 1}, {qty: 126, thick: 1.5}, {qty: 171, thick: 2},{qty: 342, thick: 4},{qty: 684, thick: 8}]
+        },{
+            cardStock: '47023140',
+            thick: 0.426,
+            cardQtyThicks: [{qty: 68, thick: 1}, {qty: 109, thick: 1.5}, {qty: 147, thick: 2},{qty: 295, thick: 4},{qty: 591, thick: 8},{qty: 657, thick: 10}]
+        },{
+            cardStock: '47023002',
+            thick: 0.311,
+            cardQtyThicks: [{qty: 93, thick: 1}, {qty: 149, thick: 1.5}, {qty: 202, thick: 2}, {qty: 405, thick: 4}, {qty: 810, thick: 8}]
+        },{
+            cardStock: '53006259',
+            thick: 0.298,
+            cardQtyThicks: [{qty: 97, thick: 1}, {qty: 156, thick: 1.5}, {qty: 211, thick: 2},{qty: 422, thick: 4},{qty: 845, thick: 8}]
+        },{
+            cardStock: '47022913',
+            thick: 0.313,
+            cardQtyThicks: [{qty: 92, thick: 1}, {qty: 148, thick: 1.5}, {qty: 201, thick: 2},{qty: 402, thick: 4},{qty: 805, thick: 8}]
+        },{
+            cardStock: '47023145',
+            thick: 0.359,
+            cardQtyThicks: [{qty: 80, thick: 1}, {qty: 129, thick: 1.5}, {qty: 175, thick: 2},{qty: 350, thick: 4},{qty: 701, thick: 8}]
+        },{
+            cardStock: '47022903',
+            thick: 0.284,
+            cardQtyThicks: [{qty: 102, thick: 1}, {qty: 163, thick: 1.5}, {qty: 221, thick: 2},{qty: 443, thick: 4},{qty: 887, thick: 8}]
+        },{
+            cardStock: '45634791',
+            thick: 0.326,
+            cardQtyThicks: [{qty: 88, thick: 1}, {qty: 142, thick: 1.5}, {qty: 193, thick: 2},{qty: 386, thick: 4},{qty: 773, thick: 8}]
+        },{
+            cardStock: '47022990',
+            thick: 0.326,
+            cardQtyThicks: [{qty: 88, thick: 1}, {qty: 142, thick: 1.5}, {qty: 193, thick: 2},{qty: 386, thick: 4},{qty: 773, thick: 8}]
+        },{
+            cardStock: '47022996',
+            thick: 0.326,
+            cardQtyThicks: [{qty: 88, thick: 1}, {qty: 142, thick: 1.5}, {qty: 193, thick: 2},{qty: 386, thick: 4},{qty: 773, thick: 8}]
+        },{
+            cardStock: '47023152',
+            thick: 0.319,
+            cardQtyThicks: [{qty: 90, thick: 1}, {qty: 145, thick: 1.5}, {qty: 197, thick: 2},{qty: 394, thick: 4},{qty: 789, thick: 8}]
+        }];
+        var stockThick;
+        var cardQtyThick;
+        var cardD;
+        var boxLength;
+        var boxWidth;
+        var boxHeight;
+        var cardSizeMap = cardSizeValueMap[cardSizeValue];
+        function findQtyThick(l, q) {
+            var m;
+            for (var i = 0; i < l.length; i++) {
+                var o = l[i];
+                if (o.qty == q) {
+                    return o.thick
+                } else {
+                    if (o.qty > q) {
+                        return m.thick
+                    } else {
+                        m = l[i]
+                    }
+                }
+            }
+            return m ? m.thick : 0
+        };
+        for (var i = 0; i < thickArr.length; i++) {
+
+            if(thickArr[i].cardStock == cardStock){
+                stockThick = thickArr[i].thick;
+                cardQtyThick = findQtyThick(thickArr[i].cardQtyThicks,sizeDeck);
+            }
+        }
+        cardD = sizeDeck*stockThick + cardQtyThick;
+        if(cardD<15){
+            boxHeight = 15;
+        }else if(cardD>cardSizeMap.length && cardD>=15){
+            boxHeight = cardSizeMap.width+2;
+        }else if(cardD<=cardSizeMap.length && cardD>=15){
+            boxHeight = cardD+2;
+        }
+        return boxHeight
+    }
+    var a = a();
+    console.log(a);
+</script>
+</html>

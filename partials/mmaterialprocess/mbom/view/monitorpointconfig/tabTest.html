@@ -1,0 +1,75 @@
+<!--create by nan -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" type="text/css"
+          href="../../../../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css">
+    <!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../../ClientLibs/extjs/ext-lang.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../../../../ClientLibs/extjs/resources/css/costombtn.css">
+
+    <script>
+        Ext.Loader.setPath({
+            enabled: true,
+            'CGP': path + 'js'
+        });
+        Ext.onReady(function () {
+            var timer=setInterval(function(){
+                if(me.monitorConfig.get('loaded')){
+                    clearInterval(timer);
+                }
+            },1000);
+//            var page = Ext.create('Ext.Viewport', {
+//                layout: 'border',
+//                header: false,
+//                items: [Ext.create('CGP.mmaterialprocess.mbom.view.monitorpointconfig.main')]
+//            });
+            var tabs = Ext.create('Ext.tab.Panel', {
+                renderTo: document.body,
+                width: 450,
+                defaults :{
+                    bodyPadding: 10
+                },
+                items: [{
+                    html: "Can't see me cause I'm disabled",
+                    title: 'Short Text',
+                    closable: true
+                },{
+
+                    title: 'Long Text',
+                    items:[
+                        {
+                            xtype:'button',
+                            text:'add',
+                            handler : function(){
+                                var tab={
+                                    itemId:tabs.items.length+1,
+                                    html: "you can colse",
+                                    title: 'add Text',
+                                    active:true,
+                                    closable: true
+                                };
+                                tabs.add(tab);
+                                tabs.setActiveTab(tab.itemId);
+                            }
+                    }
+                    ]
+
+                }]
+            });
+            //var addtab=function(){}
+        });
+    </script>
+</head>
+<body>
+    <div id="add">
+        <!--<input value="add" type="button" >-->
+    </div>
+</body>
+</html>

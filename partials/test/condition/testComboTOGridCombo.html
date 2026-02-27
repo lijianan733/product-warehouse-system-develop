@@ -1,0 +1,239 @@
+<!-- Created by nan on 2021/12/8 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>operationLogEdit</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../../ClientLibs/extjs/resources/custom-theme/custom_theme.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript" src="../../../../partials/test/config/NewInputConditionData.js"></script>
+    <script type="text/javascript"
+            src="../../../../js/product/view/productattributeprofile/model/ProfileModel.js"></script>
+    <script type="text/javascript"
+            src="../../../../js/product/view/productattributeprofile/store/ProfileStore.js"></script>
+    <script type="text/javascript" src="../../../../js/product/view/mappinglink/model/MappingLinkModel.js"></script>
+    <script type="text/javascript" src="../../../../js/common/valueExV3/ComboValueExFieldV2.js"></script>
+    <script type="text/javascript" src="./config/attribute.js"></script>
+    <script type="text/javascript" src="./configData.js"></script>
+    <script>
+        Ext.Loader.syncRequire([
+            'CGP.common.condition',
+            'CGP.common.condition.view.customexpression.ExpressionFieldV2'
+
+        ]);
+        Ext.onReady(function () {
+            //条件组件修改
+            //属性版本   53900447
+            //http://localhost:8035/product-warehouse-system/partials/test/condition/testCondition.html?attributeVersionId=53900447
+            var page = Ext.create('Ext.container.Viewport', {
+                layout: 'fit'
+            });
+            var productContentData = JSBuildProductContentData(33248940, null);
+            var productContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                data: productContentData
+            });
+            var rtTypeContentData = JSBuildMaterialContentData(null, 'materialAttrs', 8894210);
+            var rtTypeContentStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                data: rtTypeContentData
+            });
+            var productController = Ext.create('CGP.product.view.productconfig.controller.Controller');
+            var contentData = productController.buildPMVTContentData(133829);
+            var contentAttributeStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                storeId: 'contentAttributeStore',
+                data: productContentData.concat(rtTypeContentData)
+            });
+            var profileStore = Ext.create('CGP.product.view.productattributeprofile.store.ProfileStore', {
+                storeId: 'profileStore',//创建一个profileStore用于其他位置引用
+                params: {
+                    filter: Ext.JSON.encode([{
+                        name: 'productId',
+                        type: 'number',
+                        value: 55996791
+                    }])
+                }
+            });
+            var nantestStore = Ext.create('CGP.common.condition.store.ContentAttributeStore', {
+                storeId: 'nantestStore',
+                data: [
+                    {
+                        key: 'qty',
+                        type: 'skuAttribute',
+                        valueType: 'Number',
+                        selectType: 'NON',
+                        attrOptions: [],
+                        required: true,
+                        displayName: 'Qty',
+                        path: 'args.context.nanteste',//该属性在上下文中的路径
+                        attributeInfo: {}
+                    },
+                    {
+                        key: 'nantest',
+                        type: 'skuAttribute',
+                        valueType: 'Number',
+                        selectType: 'NON',
+                        attrOptions: [],
+                        required: true,
+                        displayName: 'nantest',
+                        path: 'args.context.nanteste',//该属性在上下文中的路径
+                        attributeInfo: {}
+                    }
+                ]
+            });
+            var form = Ext.widget('errorstrickform', {
+                layout: {
+                    type: 'auto',
+                },
+                autoScroll: true,
+                defaults: {
+                    width: 450,
+                    margin: '5 25 5 25',
+                },
+                items: [
+                    {
+                        xtype: 'conditionfieldcontainer',
+                        width: '70%',
+                        colspan: 2,
+                        height: 350,
+                        itemId: 'conditionfieldcontainer',
+                        name: 'conditionfieldcontainer',
+                        minHeight: 150,
+                        fieldLabel: i18n.getKey('conditionfield container'),
+                        contentData: contentData,
+                        conditionPanelItems: {
+                            qtyConditionGridPanel: {
+                                hidden: true,
+                            },
+                            diyConditionGridPanel: {
+                                xtype: 'conditiongrid',
+                                title: i18n.getKey('nantest'),
+                                hideConditionModel: true,
+                                operationType: 'nantest',
+                                collapsed: false,
+                                contentAttributeStore: contentAttributeStore,
+                                itemId: 'simpleConditionGrid2',
+                            }
+                        }
+                    },
+                    {
+                        xtype: 'conditiongrid',
+                        title: i18n.getKey('简单条件'),
+                        hideConditionModel: false,
+                        colspan: 2,
+                        width: '70%',
+                        contentAttributeStore: Ext.data.StoreManager.lookup('contentAttributeStore'),
+                    },
+
+
+                ],
+                tbar: [
+                    {
+                        xtype: 'button',
+                        text: 'get',
+                        menu: [
+                            {
+                                text: '三种上下文',
+                                handler: function () {
+                                    var conditionfieldv3 = form.getComponent('conditionfieldcontainer');
+                                    console.log(conditionfieldv3.getValue());
+                                    console.log(conditionfieldv3.getExpression());
+                                }
+                            },
+                        ],
+                    },
+                    {
+                        xtype: 'button',
+                        text: 'set',
+                        menu: [
+                            {
+                                text: '三种上下文',
+                                handler: function (btn) {
+                                    var conditionfieldv3 = form.getComponent('conditionfieldcontainer');
+                                    conditionfieldv3.setValue(configData.conditionfieldcontainer_old);
+                                }
+                            },
+                        ],
+                    },
+                    {
+                        xtype: 'button',
+                        text: 'window',
+                        handler: function (btn) {
+                            var win = Ext.create('Ext.window.Window', {
+                                width: 800,
+                                height: 500,
+                                maximizable: true,
+                                layout: 'fit',
+                                items: [
+                                    {
+                                        xtype: 'errorstrickform',
+                                        isValidForItems: true,
+                                        maxHeight: '100%',
+                                        defaults: {
+                                            margin: '5 25 5 25',
+                                            allowBlank: false,
+                                        },
+                                        layout: 'vbox',
+                                        items: [
+                                            {
+                                                name: 'description',
+                                                itemId: 'description',
+                                                xtype: 'textfield',
+                                                width: 350,
+                                                fieldLabel: i18n.getKey('description')
+                                            },
+                                            {
+                                                name: 'outputValueType',
+                                                itemId: 'outputValueType',
+                                                xtype: 'hiddenfield',
+                                            },
+                                            {
+                                                name: 'clazz',
+                                                itemId: 'clazz',
+                                                xtype: 'hiddenfield',
+                                                value: 'com.qpp.cgp.domain.product.config.material.mapping2dto.MappingRule'
+                                            },
+                                            {
+                                                xtype: 'conditionfieldcontainer',
+                                                name: 'condition',
+                                                itemId: 'condition',
+                                                labelAlign: 'top',
+                                                flex: 1,
+                                                width: '100%',
+                                                height: '100%',
+                                                margin: '5 25 25 25',
+                                                allowBlank: true,
+                                                contentData: contentData,
+                                                rawData: null,
+                                                allowElse: true,//默认不使用else选项
+                                                functionTemplate: null,
+                                                fieldLabel: i18n.getKey('condition'),
+                                            }
+                                        ]
+                                    }
+                                ]
+                            });
+                            win.show();
+                        }
+                    }
+                ]
+            });
+            page.add(form);
+        })
+        var profileValues = {};
+    </script>
+</head>
+</head>
+<body>
+
+</body>
+</html>
+
+
+
+
+
+

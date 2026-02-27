@@ -1,0 +1,994 @@
+.icon_house {
+    background-image: url(../themes/images/shared/fam/house.png);
+}
+
+.icon_sitemap {
+    background-image: url(../themes/images/shared/fam/sitemap_color.png);
+}
+
+.icon_batch {
+    background-image: url(../themes/images/shared/fam/batch.png);
+}
+
+.icon_next_step {
+    background-image: url(../themes/images/shared/fam/next_step.png);
+}
+
+.icon_previous_step {
+    background-image: url(../themes/images/shared/fam/previous_step.png);
+}
+
+.icon_verify {
+    background-image: url(../themes/images/shared/fam/verify.png);
+}
+
+.icon_test {
+    background-image: url(../themes/images/shared/fam/test16.png);
+}
+
+.icon_expand {
+    height: 80%;
+    background-image: url(../themes/images/shared/fam/expand.png);
+}
+
+.icon_expandAll {
+    background-image: url(../themes/images/ux/expandAll.png);
+}
+
+.icon_collapse {
+    background-image: url(../themes/images/shared/fam/collapse.png);
+}
+
+.icon_collapseAll {
+    background-image: url(../themes/images/ux/collapseAll.png);
+}
+
+.icon_preview {
+    background-image: url(../themes/images/shared/fam/preview.png);
+}
+
+.icon_send {
+    background-image: url(../themes/images/shared/fam/send.png);
+}
+
+.icon_folder {
+    background-image: url(../themes/images/shared/fam/folder.png);
+}
+
+.icon_replace {
+    background-image: url(../themes/images/shared/fam/replace.png);
+}
+
+.icon_multilangual {
+    background-image: url(../themes/images/shared/icon/multilangual.png);
+}
+
+.icon_multilangual_finish {
+    background-image: url(../themes/images/shared/icon/multilangual_finish.svg);
+}
+
+
+.icon_tool {
+    background-image: url(../themes/images/shared/fam/cog.png);
+}
+
+.icon_empty,
+.x-grid-tree-node-expanded .icon_empty {
+    background-image: url(../themes/images/shared/icon/empty.gif);
+}
+
+.icon_home {
+    background-image: url(../themes/images/shared/icon/home.gif);
+}
+
+.icon_reply {
+    background-image: url(../themes/images/shared/icon/reply.png);
+}
+
+.icon_dropDown {
+    background-image: url(../themes/images/shared/fam/dropDonw.png);
+}
+
+.icon_query {
+    background-image: url(../themes/images/shared/fam/page_find.png);
+}
+
+.icon_close {
+    background-image: url(../themes/images/shared/icon/close.png);
+}
+
+.icon_clear {
+    background-image: url(../themes/images/shared/fam/textfield_delete.png);
+}
+
+.icon_cancel {
+    background-image: url(../themes/images/shared/fam/cancel.png);
+}
+
+.icon_create {
+    background-image: url(../themes/images/shared/fam/page_add.png);
+}
+
+.icon_garbage {
+    background-image: url(../themes/images/shared/icon/garbage.png);
+    background-size: 16px 16px;
+}
+
+.icon_edit {
+    background-image: url(../themes/images/shared/fam/page_white_edit.png);
+}
+
+.icon_paush {
+    background-image: url(../themes/images/shared/fam/paush.jpg);
+}
+
+.icon_delete {
+    background-image: url(../themes/images/shared/fam/page_delete.png);
+}
+
+.icon_error {
+    background-image: url(../themes/images/shared/fam/icon_error.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_agree {
+    background-image: url(../themes/images/shared/fam/accept.png);
+}
+
+.icon_remove {
+    background-image: url(../themes/images/shared/fam/remove.png);
+}
+
+.icon_save {
+    background-image: url(../themes/images/shared/fam/page_save.png);
+}
+
+.icon_copy {
+    background-image: url(../themes/images/shared/fam/page_copy.png);
+}
+
+.icon_check {
+    background-image: url(../themes/images/shared/fam/application_form_magnify.png);
+}
+
+.icon_undo {
+    background-image: url(../themes/images/shared/fam/arrow_undo.png);
+}
+
+.icon_undo2 {
+    background-image: url(../themes/images/shared/fam/undo.png);
+}
+
+.icon_redo {
+    background-image: url(../themes/images/shared/fam/arrow_redo.png);
+}
+
+.icon_export {
+    background-image: url(../themes/images/shared/fam/application_put.png);
+}
+
+.icon_import {
+    background-image: url(../themes/images/shared/fam/application_get.png);
+}
+
+.icon_help {
+    background-image: url(../themes/images/shared/fam/help.png);
+}
+
+.icon_config {
+    background-image: url(../themes/images/shared/fam/cog.png);
+}
+
+.icon_grid {
+    background-image: url(../themes/images/shared/fam/table_go.png);
+}
+
+.icon_reset {
+    background-image: url(../themes/images/shared/fam/arrow_rotate_clockwise.png);
+}
+
+.icon_margin {
+    margin: 0 1px;
+}
+
+.list-items {
+    background-image: url("../themes/images/access/menu/list-items.gif");
+}
+
+.icon_form {
+    background-image: url(../themes/images/shared/fam/application_form_add.png);
+}
+
+.icon_add {
+    background-image: url(../themes/images/shared/fam/add.png);
+}
+
+.icon_calculator {
+    background-image: url(../themes/images/shared/fam/calculator.png);
+}
+
+.icon_toolbarEdit {
+    background-image: url(../themes/images/shared/fam/application_edit.png);
+}
+
+.icon_toolbarMake {
+    background-image: url(../themes/images/shared/fam/layout_edit.png);
+}
+
+.icon_accept {
+    background-image: url(../themes/images/shared/fam/accept.png);
+}
+
+.icon_disk {
+    background-image: url(../themes/images/shared/fam/disk.png);
+}
+
+.icon_refresh {
+    background-image: url(../themes/images/shared/fam/arrow_refresh.png);
+}
+
+.icon_moveup {
+    background-image: url(../themes/images/shared/fam/sucaiwcom15330eyx.png);
+}
+
+.icon_movedown {
+    background-image: url(../themes/images/shared/fam/sucaiwcom37330ezt.png);
+}
+
+.icon_magnifier {
+    background-image: url(../themes/images/shared/fam/magnifier.png);
+}
+
+.icon_componentBox {
+    background-image: url(../themes/images/shared/fam/basket.png);
+}
+
+.icon_pdfQuoteNo {
+    background-image: url(../themes/images/shared/fam/page_white_acrobat.png);
+}
+
+.icon_viewCosts {
+    background-image: url(../themes/images/shared/fam/coins.png);
+}
+
+.icon_exportWord {
+    background-image: url(../themes/images/shared/fam/page_word.png);
+}
+
+.icon_lock {
+    background-image: url(../themes/images/shared/fam/lock.png);
+}
+
+.icon_unlock {
+    background-image: url(../themes/images/shared/fam/lock_open.png);
+}
+
+.icon_copyCompoment {
+    background-image: url(../themes/images/shared/fam/page_go.png);
+}
+
+.award_delete {
+    background-image: url("../themes/images/shared/fam/award_star_delete.png");
+}
+
+.award_add {
+    background-image: url(../themes/images/shared/fam/award_star_add.png);
+}
+
+.icon_copyCmpTitleInfo {
+    background-image: url(../themes/images/shared/fam/page_white_copy.png);
+}
+
+.icon_map {
+    background-image: url(../themes/images/shared/fam/map_add.png);
+}
+
+.icon_note_edit {
+    background-image: url(../themes/images/shared/fam/note_edit.png);
+}
+
+.icon_saveTpl {
+    background-image: url(../themes/images/shared/fam/script_save.png);
+}
+
+.icon_up {
+    background-image: url(../themes/images/shared/fam/sucaiwcom15330eyx.png);
+}
+
+.icon_down {
+    background-image: url(../themes/images/shared/fam/sucaiwcom37330ezt.png);
+}
+
+.icon_clear {
+    background-image: url(../themes/images/shared/fam/bin_empty.png);
+}
+
+.icon_basket_put {
+    background-image: url(../themes/images/shared/fam/basket_put.png);
+}
+
+.icon_cut {
+    background-image: url(../themes/images/shared/fam/cut.png);
+}
+
+.icon_instrument {
+    background-image: url(../themes/images/shared/fam/sucaiwcom54430fcn.png);
+}
+
+.icon_next {
+    background-image: url(../themes/images/shared/fam/sucaiwcom70330exf.png);
+}
+
+.icon_previous {
+    background-image: url(../themes/images/shared/fam/sucaiwcom92330eyb.png);
+}
+
+.icon_table_lightning {
+    background-image: url(../themes/images/shared/fam/table_lightning.png);
+}
+
+.icon_page_white_text {
+    background-image: url(../themes/images/shared/fam/page_white_text.png);
+}
+
+.icon_lorry {
+    background-image: url(../themes/images/shared/fam/lorry.png);
+}
+
+.icon_favorite {
+    background-image: url(../themes/images/shared/fam/ruby.png);
+}
+
+.icon_changePassword {
+    background-image: url(../themes/images/shared/fam/page_edit.png);
+}
+
+.icon_login {
+    background-image: url(../themes/images/shared/fam/monitor.png)
+}
+
+.icon_qpp {
+    background-image: url(../themes/images/shared/fam/qpp.png);
+}
+
+.icon_ux_left {
+    background-image: url(../themes/images/ux/arrow_left.png);
+}
+
+.icon_audit {
+    background-image: url(../themes/images/ux/audit.png);
+}
+
+.icon_switch {
+    background-image: url(../themes/images/ux/switch.png);
+}
+
+.icon_ux_right {
+    background-image: url(../themes/images/ux/arrow_right.png);
+    background-repeat: no-repeat;
+}
+
+.icon_bullet_delete {
+    background-image: url(../themes/images/ux/btn_delete.png);
+    background-repeat: no-repeat;
+
+}
+
+.icon_place_order {
+    background-image: url(../themes/images/ux/place_order.png);
+
+}
+
+.icon_category {
+    background-image: url(../themes/images/ux/category.png);
+
+}
+
+.icon_spumaterial {
+    background-image: url(../themes/images/ux/spumaterial.png);
+
+}
+
+.icon_batchSign {
+    background-image: url(../themes/images/ux/batchSign.png);
+    background-size: contain;
+}
+
+.icon_batchCancel {
+    background-image: url(../themes/images/ux/batchCancel.png);
+    background-size: contain;
+}
+
+.icon_recover {
+    background-image: url(../themes/images/ux/recover.png);
+    background-size: contain;
+}
+
+.icon_orderSign {
+    background-image: url(../themes/images/ux/orderSign.png);
+    background-size: contain;
+}
+
+.icon_detail {
+    background-image: url(../themes/images/ux/detail.png);
+    background-size: contain;
+    transform: scale(1.2);
+}
+
+.icon_time {
+    background-image: url(../themes/images/ux/time.png);
+    background-size: contain;
+}
+
+.icon_errorInfo {
+    background-image: url(../themes/images/ux/errorInfo.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_refund {
+    background-image: url(../themes/images/ux/refund.png);
+    background-size: contain;
+    transform: scale(1.2);
+}
+
+.icon_imageInfo {
+    background-image: url(../themes/images/ux/imageInfo.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_imageErrorInfo {
+    background-image: url(../themes/images/ux/imagerrorInfo.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_recordInfo {
+    background-image: url(../themes/images/ux/recordInfo.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_correct {
+    background-image: url(../themes/images/ux/correct.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_clear {
+    background-image: url(../themes/images/shared/fam/clear.png);
+    background-size: contain;
+    transform: scale(1.2);
+}
+
+.icon_verification {
+    background-image: url(../themes/images/shared/fam/verification.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_create_path {
+    background-image: url(../themes/images/shared/fam/create_path.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_create_file {
+    background-image: url(../themes/images/shared/fam/create_file.png);
+    background-size: contain;
+    transform: scale(1);
+}
+
+.icon_not_all_selected {
+    background-image: url(../themes/images/shared/fam/not_all_selected.png);
+    background-size: contain;
+    transform: scale(1.1);
+}
+
+.icon_all_selected {
+    background-image: url(../themes/images/shared/fam/all_selected.png);
+    background-size: contain;
+    transform: scale(1.1);
+}
+
+.icon_invert_selected {
+    background-image: url(../themes/images/shared/fam/invert_selected.png);
+    background-size: contain;
+    transform: scale(1.1);
+}
+
+/*
+	These are examples of styles for the button icons (you must supply the icon files yourself)
+
+	For nice icon sets, check out the following sites.
+	- http://www.famfamfam.com/
+	- http://code.google.com/p/fugue-icons/
+    - http://www.everaldo.com/crystal/
+
+    See the notice.txt file in the images folder for possible licence conflicts with these images.
+    Some icons may be licenced under the Creative Commons licence - http://creativecommons.org/licenses/by/2.5/
+
+    Some icons have been modified slightly from their source files, in which case the original authors license still applies.
+
+*/
+
+.x-edit-wordpaste {
+    background: url(../themes/images/default/editor/edit-word-text.png) 0 0 no-repeat !important;
+}
+
+.x-edit-table {
+    background: url(../themes/images/default/editor/edit-table.png) 0 0 no-repeat !important;
+}
+
+.x-edit-hr {
+    background: url(../themes/images/default/editor/edit-rule.png) 0 0 no-repeat !important;
+}
+
+.x-edit-indent {
+    background: url(../themes/images/default/editor/edit-indent.png) 0 0 no-repeat !important;
+}
+
+.x-edit-char {
+    background: url(../themes/images/default/editor/edit-char.png) 0 0 no-repeat !important;
+}
+
+.x-edit-outdent {
+    background: url(../themes/images/default/editor/edit-outdent.png) 0 0 no-repeat !important;
+}
+
+.x-edit-subscript {
+    background: url(../themes/images/default/editor/edit-subscript.png) 0 0 no-repeat !important;
+}
+
+.x-edit-superscript {
+    background: url(../themes/images/default/editor/edit-superscript.png) 0 0 no-repeat !important;
+}
+
+.x-edit-removeFormat {
+    background: url(../themes/images/default/editor/edit-removeFormat.png) 0 0 no-repeat !important;
+}
+
+.x-edit-image {
+    background: url(../themes/images/default/editor/edit-image.png) 0 0 no-repeat !important;
+}
+
+.x-edit-maximize {
+    background: url(../themes/images/default/shared/shadow-c.png) 0 0 no-repeat !important;
+}
+
+.x-edit-findandreplace {
+    background: url(../themes/images/default/editor/edit-findandreplace.png) 0 0 no-repeat !important;
+}
+
+.x-edit-undo {
+    background: url(../themes/images/default/editor/edit-undo.png) 0 0 no-repeat !important;
+}
+
+.x-edit-redo {
+    background: url(../themes/images/default/editor/edit-redo.png) 0 0 no-repeat !important;
+}
+
+.x-edit-formatblock-h1 {
+    background: url(../themes/images/default/editor/edit-heading-h1.png) 0 0 no-repeat !important;
+}
+
+.x-edit-formatblock-h2 {
+    background: url(../themes/images/default/editor/edit-heading-h2.png) 0 0 no-repeat !important;
+}
+
+
+/*
+    When using the famfamfam set of icons, the following styles can be used, assuming the famfamfam
+    set of icons was extracted to a folder named 'icons' - Thanks to 'dearsina' on the Ext JS Forums for this.
+
+.x-edit-wordpaste {background: url(icons/page_white_word.png) 0 0 no-repeat !important;}
+.x-edit-table {background: url(icons/table.png) 0 0 no-repeat !important;}
+.x-edit-hr {background: url(icons/text_horizontalrule.png) 0 0 no-repeat !important;}
+.x-edit-indent {background: url(icons/text_indent.png) 0 0 no-repeat !important;}
+.x-edit-char {background: url(icons/text_letter_omega.png) 0 0 no-repeat !important;}
+.x-edit-outdent {background: url(icons/text_indent_remove.png) 0 0 no-repeat !important;}
+.x-edit-subscript {background: url(icons/text_subscript.png) 0 0 no-repeat !important;}
+.x-edit-superscript {background: url(icons/text_superscript.png) 0 0 no-repeat !important;}
+.x-edit-removeFormat {background: url(icons/exclamation.png) 0 0 no-repeat !important;}
+.x-edit-undo {background: url(../images/default/editor/arrow_undo.png) 0 0 no-repeat !important;}
+.x-edit-redo {background: url(../images/default/editor/arrow_redo.png) 0 0 no-repeat !important;}
+
+*/
+/*
+	These styles are used for the character map
+*/
+/*隐藏grid边框样式*/
+.hide-grid-header-ct .x-grid-header-ct {
+    border: none !important;
+    display: none !important;
+}
+
+.hide-toolbar-border .x-toolbar-default {
+    border: none !important;
+}
+
+.hide-header .x-column-header {
+    display: none !important;
+}
+
+.hide-border .x-panel-body-default, .hide-border .x-grid-item {
+    border: none !important;
+}
+
+
+/*校验时边框样式*/
+.invalid-textarea {
+    border: 1px solid #cf4c35;
+}
+
+
+.char-item {
+    float: left;
+    border: 1px solid #99BBE8;
+    margin: 3px;
+    text-align: center;
+    vertical-align: middle;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    color: #15428B;
+    cursor: pointer;
+}
+
+.char-item.x-view-selected {
+    background-color: #777;
+}
+
+.char-over {
+    border: 1px solid #15428B;
+    background-color: #d0def0;
+}
+
+/*.layout-expend-left {
+    background: url(../themes/images/ux/layout-left.png) 0 0 no-repeat !important;
+}
+
+.layout-expend-right {
+    background: url(../themes/images/ux/layout-right.png) 0 0 no-repeat !important;
+}*/
+
+
+.a-btn {
+    background: none;
+    height: 24px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: silver #d9d9d9 #d9d9d9;
+    border-radius: 0px;
+}
+
+.a-btn .x-btn-inner.x-btn-inner-center {
+    font-size: 13px;
+    color: blue;
+    font-weight: normal;
+    text-align: left;
+
+}
+
+.a-btn:active .x-btn-inner.x-btn-inner-center {
+    color: purple;
+}
+
+.vertical-middle {
+    vertical-align: middle;
+}
+
+.hidden {
+    display: none;
+}
+
+.windowCenter {
+    transform: translate(-50%, -50%) !important; /*居中，且该属性不会被覆盖*/
+    top: 50% !important; /*居中，且该属性不会被覆盖*/
+    left: 50% !important; /*居中，且该属性不会被覆盖*/
+}
+
+.iconTipInfo {
+    width: 16px;
+    height: 16px;
+    margin: 0 4px;
+    background-image: url(../themes/images/shared/fam/help.png);
+    background-repeat: no-repeat;
+}
+
+.btnOnlyIcon { /*定义只有图标的按钮的样式，该配置用于componentCls*/
+    border: 0px;
+    background: none;
+    background-image: none;
+}
+
+.btnOnlyIcon:hover {
+    opacity: 0.7;
+}
+
+.icon_biggerAdd {
+    width: auto !important;
+    background-size: contain !important; /*图像按比例缩放在容器内*/
+    background-repeat: no-repeat;
+    height: auto !important;
+    background-position: 50% 50%; /*图片上下左右居中*/
+    background: url(../themes/images/ux/add_bigger.png);
+}
+
+.icon_tab_add {
+    width: 100% !important;
+    background-size: contain !important; /*图像按比例缩放在容器内*/
+    background-repeat: no-repeat;
+    height: 100% !important;
+    background-position: 50% 50%; /*图片上下左右居中*/
+    background: url(../themes/images/ux/tab_add.png);
+}
+
+/*表单的td样式，即数据区域的样式*/
+.tdInnerNoIcon {
+    text-overflow: clip;
+}
+
+
+.itemDiv {
+    /* //text-align : right; */
+    min-width: 100px;
+    max-width: 200px;
+    line-height: 24px;
+    height: 24px;
+}
+
+.itemDiv img {
+    /*
+                vertical-align:text-bottom;
+    */
+    width: 16px;
+    height: 16px;
+}
+
+/**
+加载图片的等待图
+ */
+.imgLoading {
+    width: 50px;
+    background-repeat: no-repeat;
+    height: 50px;
+    background-position: 50% 50%;
+    background-image: url(../ext-theme-neptune/images/grid/loading.gif);
+}
+
+/**
+颜色的显示图块
+ */
+a.colorpick {
+    border: 2px solid #e7e7e7;
+    box-sizing: content-box;
+    display: inline-block;
+    height: 18px;
+    width: 18px;
+}
+
+
+.btnOnlyIconV2 { /*定义只有图标的按钮的样式，该配置用于componentCls*/
+    border: 0px;
+    background-image: none !important;
+    background-color: transparent;
+}
+
+.btnOnlyIconV2:hover {
+    background-color: transparent;
+}
+
+
+.imgAutoSize {
+    max-width: 100%;
+    max-height: 100%;
+    top: 50%;
+    position: relative;
+    margin: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.icon_arrow_undo {
+    background-image: url(../themes/images/shared/fam/arrow_undo.png);
+}
+
+.x-form-cog_go-trigger {
+    margin: -2px 0 0 0;
+    background-image: url(../themes/images/ux/cog_go.png);
+}
+
+.server_go {
+    background: url(../themes/images/shared/fam/server_go.png) 0 0 no-repeat !important;
+}
+
+.background_task:hover {
+    opacity: 0.7;
+}
+
+.computer_go {
+    background-image: url(../themes/images/shared/fam/computer_go.png);
+}
+
+.x-progress-bar-process {
+    background-image: none;
+    background-color: #6db7ff;
+}
+
+.x-progress-bar-failure {
+    background-image: none;
+    background-color: red;
+}
+
+.icon_spread {
+    background-image: url(../themes/images/shared/fam/spread.png);
+    background-size: cover;
+}
+
+.icon_pack {
+    background-image: url(../themes/images/shared/fam/spread.png);
+    transform: rotate(-90deg);
+    background-size: cover;
+}
+
+.icon_arrow_merge {
+    background-image: url(../themes/images/shared/fam/arrow_merge.png);
+}
+
+.toggle_off {
+    width: 35px !important;
+    height: 24px !important;
+    background-image: url("../themes/images/ux/toggle_x24.png");
+}
+
+.toggle_on {
+    width: 35px !important;
+    height: 24px !important;
+    background-image: url("../themes/images/ux/toggle_y24.png");
+}
+
+@keyframes loader {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 600% 0;
+    }
+}
+
+.background_task_animation {
+    background: linear-gradient(359deg, white, #c1ddf1, #f6f6f6, #c1ddf1, white, #c1ddf1, white);
+    animation: loader 22s linear infinite;
+    background-size: 600%;
+}
+
+.flex_center {
+    vertical-align: middle;
+}
+
+.flex_center :first-child {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.x-componentview {
+    background: rgb(204, 204, 204);
+    margin: 3px;
+}
+
+.x-boundlist-selected {
+    background: #c1ddf1;
+    border-color: #c1ddf1
+}
+
+.auto-word-wrap-str {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    width: 100%
+}
+
+.icon_switch_type {
+    background-image: url(../themes/images/ux/switchType.png);
+    background-size: contain;
+    transform: scale(1.3);
+}
+
+.custom-radio .x-form-cb {
+    /* 这里是你自定义的单选框样式 */
+    width: 16px;
+    height: 16px;
+    border: none;
+    margin: 0 2px 0 0;
+    border-radius: 2px;
+    background: blue;
+}
+
+.custom-red .x-form-cb {
+    background: red;
+}
+
+.custom-blue .x-form-cb {
+    background: blue;
+}
+
+.custom-black .x-form-cb {
+    background: black;
+}
+
+.custom-green .x-form-cb {
+    background: green;
+}
+
+.x-form-cb-chxselect {
+    /* 这里是你自定义的选中效果样式 */
+    margin: 0 1px 0 1px;
+    border: 2px solid #2ecc71 !important;
+}
+
+.icon_arrow_out {
+    background-image: url(../themes/images/shared/fam/arrow_out.png);
+}
+
+.icon_modify_tipInfo_show {
+    width: 16px;
+    display: inline;
+    height: 16px;
+    vertical-align: bottom;
+    background-image: url(../themes/images/ux/提示2.png);
+}
+
+.icon_modify_tipInfo_hide {
+    display: none;
+}
+
+.markRow {
+    /*标记某一条记录*/
+    background: coral !important;
+}
+
+
+.icon_more {
+    background-image: url(../custom-theme/images/toolbar/more.png) !important;
+    background-position: center center !important;
+    background-repeat: no-repeat;
+}
+
+.atag_display {
+    text-decoration-line: underline;
+    color: blue;
+}
+
+.atag_display:hover {
+    cursor: pointer;
+    color: red;
+}
+
+.atag_display:active {
+    color: purple;
+}
+
+.icon_more {
+    background-image: url(../custom-theme/images/toolbar/more.png) !important;
+    background-position: center center !important;
+    background-repeat: no-repeat;
+}
+
+.atag_display {
+    text-decoration-line: underline;
+    color: blue;
+}
+
+.atag_display:hover {
+    cursor: pointer;
+}
+
+.atag_display:active {
+    color: purple;
+}

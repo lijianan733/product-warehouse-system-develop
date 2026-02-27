@@ -1,0 +1,397 @@
+<!-- Created by nan on 2025/4/24
+ 输入sku产品，属性版本
+ 然后显示该属性版本下，Sku属性的值信息
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>placeHolder</title>
+    <link rel="stylesheet" type="text/css"
+          href="../../ClientLibs/extjs/resources/ext-theme-neptune/ext-theme-neptune-all.css"><!-- 样式表 -->
+    <link rel="stylesheet" type="text/css" href="../../ClientLibs/extjs/resources/css/icon.css">
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ux/ux-all.js"></script>
+    <script type="text/javascript" src="../../ClientLibs/extjs/ext-lang.js"></script>
+    <script type="text/javascript">
+        Ext.onReady(function () {
+            var localModel = Ext.define('Attribute', {
+                extend: 'Ext.data.Model',
+                idProperty: 'id',
+                fields: [{
+                    name: 'id',
+                    type: 'int',
+                    useNull: true
+                }, {
+                    name: 'bindProductId',
+                    type: 'int',
+                    useNull: true
+                }, {
+                    name: 'sortOrder',
+                    type: 'int'
+                }, 'code', 'name', {
+                    name: 'required',
+                    type: 'boolean'
+                }, 'inputType', 'validationExp', {
+                    name: 'showInFrontend',
+                    type: 'boolean'
+                }, {
+                    name: 'useInCategoryNavigation',
+                    type: 'boolean'
+                }, 'displayName', {
+                    name: 'options',
+                    type: 'array'
+                }, 'value', {
+                    name: 'attributeValueId',
+                    type: 'int'
+                }, {
+                    name: 'sku',
+                    type: 'boolean'
+                }]
+            });
+            var getSkuProductInfo = function (skuId) {
+                var skuProductInfo = null;
+                var url = adminPath + 'api/products/' + skuId;
+                JSAjaxRequest(url, 'GET', false, null, false, function (require, success, response) {
+                    if (success) {
+                        var responseText = Ext.JSON.decode(response.responseText);
+                        if (responseText.success) {
+                            skuProductInfo = responseText.data;
+                        }
+                    }
+                }, true);
+                return skuProductInfo;
+            };
+            //获取对应可配置产品的Sku属性信息
+            var getConfigurableProductAttributeInfo = function (configurableProductId, versionedAttributeId) {
+                var configurableProductAttr = [];
+                var url = adminPath + `api/products/configurable/${configurableProductId}/skuAttributes` +
+                    `?attributeVersionId=${versionedAttributeId}&page=1&start=0&limit=25&group=[{"property":"isSku","direction":"ASC"}]` +
+                    `&sort=[{"property":"isSku","direction":"ASC"}]&filter=[{"value":${versionedAttributeId},"type":"number","name":"versionedAttribute._id"}]`;
+                JSAjaxRequest(url, 'GET', false, null, false, function (require, success, response) {
+                    if (success) {
+                        var responseText = Ext.JSON.decode(response.responseText);
+                        if (responseText.success) {
+                            configurableProductAttr = responseText.data;
+                        }
+                    }
+                }, true);
+                configurableProductAttr = configurableProductAttr.filter(function (item) {
+                    return item.isSku;
+                });
+                return configurableProductAttr;
+            };
+
+            var createColumnByAttribute = function (attribute, defaults, displayField) {
+                if (!attribute.get('inputType')) {
+                    throw Error('attribute should be a CGP.Model.Attribute instance!');
+                }
+                var inputType = attribute.get('inputType');
+                var value = attribute.get('value');
+                var options = attribute.get('options');
+                var selectType = attribute.get('selectType');
+                var item = {};
+                item.name = attribute.get('id') + '';
+                item.width = 300; //default width
+                if (attribute.get('sku') === true) {
+                    item.fieldLabel = new Ext.Template('<font color=\'red\'>', attribute.get('name'), '</font>').apply();
+                } else {
+                    item.fieldLabel = attribute.get('name');
+                }
+                item.itemId = attribute.get('attributeValueId');
+                if (attribute.get('required')) {
+                    item.allowBlank = false;
+                }
+                switch (inputType) {
+                    case 'Color':
+                    case 'DropList':
+                        //使用单选的combobox
+                        item.xtype = 'combobox';
+                        item.displayField = displayField;
+                        item.valueField = 'id';
+                        item.haveReset = true;
+                        item.editable = false;
+                        item.store = new Ext.data.Store({
+                            fields: ['id', 'name', 'value'],
+                            data: options
+                        });
+                        if (value) {
+                            if (Ext.isNumber(value)) {
+                                item.value = value;
+                            } else if (Ext.isString(value)) {
+                                item.value = Ext.Number.from(value);
+                            }
+                        }
+                        break;
+                    case 'DiyDesign':
+                    case 'TextField':
+                        item.xtype = 'textfield';
+                        if (value) {
+                            item.value = value;
+                        }
+                        break;
+                    case 'TextArea':
+                    case 'DiyConfig':
+                        item.xtype = 'textarea';
+                        item.width = 600;
+                        item.height = 200;
+                        if (value) {
+                            item.value = value;
+                        }
+                        break;
+                    case 'Date':
+                        item.xtype = 'datefield';
+                        item.editable = false;
+                        item.format = 'Y-m-d';
+                        if (value) {
+                            item.value = value;
+                        }
+                        break;
+                    case 'File':
+                        item.type = 'fileuploadfield';
+                        break;
+                    case 'CheckBox':
+                        item.xtype = 'checkboxgroup';
+                        item.width = 600;
+                        var optionItems = [];
+                        var optionIds = Ext.clone(value);
+                        if (optionIds && Ext.isString(optionIds)) {
+                            optionIds = optionIds.split(',');
+                        }
+                        Ext.Array.each(options, function (option) {
+                            var optionItem = {
+                                name: item.name,
+                                inputValue: option.id,
+                                boxLabel: option.name,
+                                columnWidth: .3
+                            };
+
+                            if (optionIds && Ext.isArray(optionIds) && Ext.Array.contains(optionIds, option.id + '')) {
+                                optionItem.checked = true;
+                            }
+                            optionItems.push(optionItem);
+                        })
+                        item.items = optionItems;
+                        break;
+
+                    case 'RadioButtons':
+                        item.xtype = 'radiogroup';
+                        item.width = 600;
+                        var optionItems = [];
+                        Ext.Array.each(options, function (option) {
+                            var optionItem = {
+                                name: item.name,
+                                inputValue: option.id,
+                                boxLabel: option.name,
+                                columnWidth: .3
+                            };
+
+                            if (value && value == (option.id + '')) {
+                                optionItem.checked = true;
+                            }
+                            optionItems.push(optionItem);
+                        })
+                        item.layout = 'column';
+                        item.items = optionItems;
+                        break;
+                    case 'YesOrNo':
+                        item.xtype = 'radiogroup';
+                        var yesItem = {
+                            name: item.name,
+                            inputValue: 'YES',
+                            boxLabel: 'YES'
+                        }
+                        var noItem = {
+                            name: item.name,
+                            inputValue: 'NO',
+                            boxLabel: 'NO'
+                        }
+                        if (value) {
+                            if (value == 'YES') {
+                                yesItem.checked = true;
+                            } else if (value == 'NO') {
+                                noItem.checked = true;
+                            }
+                        }
+                        item.items = [yesItem, noItem];
+                        item.columns = 2;
+                        break;
+                }
+
+                item = Ext.apply(item, defaults || {});
+
+                var column = Ext.widget(item);
+                return column;
+
+            };
+            var page = Ext.create('Ext.container.Viewport', {
+                layout: 'border',
+                items: [
+                    {
+                        xtype: 'errorstrickform',
+                        region: 'north',
+                        width: '100%',
+                        layout: {
+                            type: 'vbox'
+                        },
+                        id: 'form',
+                        defaults: {
+                            allowBlank: false,
+                            margin: '5 25',
+                            width: 450
+                        },
+                        items: [
+                            {
+                                xtype: 'textfield',
+                                name: 'skuProductId',
+                                itemId: 'skuProductId',
+                                fieldLabel: 'sku产品Id',
+                                //value: '261052559'
+                            },
+                            {
+                                xtype: 'textfield',
+                                name: 'versionedAttributeId',
+                                itemId: 'versionedAttributeId',
+                                fieldLabel: '属性版本Id',
+                                //value: '94235127'
+                            },
+                            {
+                                xtype: 'combo',
+                                isLike: false,
+                                fieldLabel: i18n.getKey('选项类型值展示内容'),
+                                itemId: 'displayField',
+                                name: 'displayField',
+                                editable: false,
+                                valueField: 'value',
+                                displayField: 'display',
+                                value: 'value',
+                                store: {
+                                    xtype: 'store',
+                                    fields: [
+                                        'value', 'display'
+                                    ],
+                                    data: [
+                                        {
+                                            display: '选项的显示名(displayValue)',
+                                            value: 'displayValue'
+                                        },
+                                        {
+                                            display: '选项的值(value)',
+                                            value: 'value'
+                                        },
+                                        {
+                                            display: '选项的ID(id)',
+                                            value: 'id'
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                xtype: 'uxfieldcontainer',
+                                diyGetValue: function () {
+                                },
+                                items: [
+                                    {
+                                        xtype: 'button',
+                                        margin: '5 0 5 100',
+                                        iconCls: 'icon_test',
+                                        text: '检查',
+                                        handler: function (btn) {
+                                            var container = Ext.getCmp('container');
+                                            var form = Ext.getCmp('form');
+                                            if (form.isValid()) {
+                                                JSSetLoading(true);
+                                                var data = form.getValue();
+                                                var itemId = `${data.productId}_${data.versionedAttributeId}`;
+                                                setTimeout(function () {
+                                                    if (container.getComponent(itemId)) {
+                                                        console.log('xxxxxxxxxxxx')
+                                                        Ext.Msg.alert('提示', '已经存在该属性版本的数据');
+                                                    } else {
+                                                        var skuProductInfo = getSkuProductInfo(data.skuProductId);
+                                                        var skuAttrs = getConfigurableProductAttributeInfo(skuProductInfo.configurableProductId, data.versionedAttributeId);
+                                                        var attributeValues = skuProductInfo.attributeValues;
+                                                        var items = [];
+                                                        skuAttrs.map(function (skuAttr) {
+                                                            var fieldLabel = '';
+                                                            var skuAttributeInfo = skuAttr;
+                                                            fieldLabel = `skuCode:<font color="red">${skuAttributeInfo.code}</font>` + `  (skuId:${skuAttributeInfo.id})`;
+                                                            var attributeModel = new Attribute(Ext.clone(skuAttr.attribute));
+                                                            attributeValues.map(function (attributeValue) {
+                                                                if (attributeValue.attributeId == skuAttr.attributeId) {
+                                                                    attributeModel.set('value', attributeValue.optionIds || attributeValue.value);
+                                                                    attributeModel.set('attributeValueId', attributeValue.id);
+                                                                    attributeModel.set('sku', attributeValue.sku);
+                                                                }
+                                                            });
+                                                            var column = createColumnByAttribute(attributeModel, {
+                                                                msgTarget: 'side',
+                                                                width: 800,
+                                                                labelWidth: 250,
+                                                                validateOnChange: false,
+                                                                fieldLabel: fieldLabel,
+                                                                plugins: [{
+                                                                    ptype: 'uxvalidation'
+                                                                }]
+                                                            }, data.displayField);
+                                                            items.push(column);
+                                                        });
+                                                        container.add({
+                                                            xtype: 'panel',
+                                                            itemId: itemId,
+                                                            height: '100%',
+                                                            defaults: {
+                                                                margin: '5 25'
+                                                            },
+                                                            closable: true,
+                                                            autoScroll: true,
+                                                            title: `skuId:${data.skuProductId};可配置产品Id:${skuProductInfo.configurableProductId};属性版本Id:${data.versionedAttributeId}`,
+                                                            items: items,
+                                                            tbar: [
+                                                                {
+                                                                    xtype: 'displayfield',
+                                                                    value: 'Sku属性',
+                                                                    width: 250,
+                                                                    fieldStyle: 'text-align: center',
+                                                                }, '|',
+                                                                {
+                                                                    xtype: 'displayfield',
+                                                                    value: `值(选项显示的是${data.displayField})`,
+                                                                    width: 250,
+                                                                    fieldStyle: 'text-align: center',
+                                                                }
+                                                            ],
+                                                        });
+                                                    }
+                                                    JSSetLoading(false);
+                                                }, 250);
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        xtype: 'panel',
+                        region: 'center',
+                        flex: 1,
+                        id: 'container',
+                        itemId: 'container',
+                        defaults: {
+                            flex: 1,
+                            margin: 5
+                        },
+                        layout: {
+                            type: "hbox",
+                        },
+                        items: []
+                    }
+                ]
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>
